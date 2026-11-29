@@ -485,7 +485,7 @@ function renderClosing(){
     el.classList.remove('hidden');
     $('toArchiveBtn').addEventListener('click',()=>{
       show('party');
-      setTimeout(()=>{const room=$('archiveCard');if(room)room.scrollIntoView({behavior:'smooth',block:'start'});},50);
+      setTimeout(()=>{const scene=$('partyGathering');if(scene&&!scene.classList.contains('hidden'))scene.scrollIntoView({behavior:'smooth',block:'start'});},50);
     });
     return;
   }
@@ -615,6 +615,7 @@ function renderArchiveAccess(){
   const permitted=hasResolvedOpening();
   $('archiveGate').classList.toggle('hidden',permitted);
   $('archiveCard').classList.toggle('hidden',!permitted);
+  if(!permitted) $('archiveContinue').classList.add('hidden');
   return permitted;
 }
 
@@ -632,6 +633,7 @@ let ownSeatKey=null;
 function formatStationValue(v){ if(!v) return 'not set'; return v.split(',').join(' · '); }
 async function renderArchive(){
   const card=$('archiveCard'); if(!card||!party||!renderArchiveAccess()) return;
+  $('archiveContinue').classList.add('hidden');
   if(chapterData && chapterData.archive_intro && chapterData.archive_intro.text){
     $('archiveIntro').textContent=chapterData.archive_intro.text;
   }
