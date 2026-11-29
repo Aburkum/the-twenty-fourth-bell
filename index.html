@@ -180,7 +180,15 @@ async function initAuth(){
   if(!sb){ $('authMessage').textContent='Could not load the sign-in service. Check your connection and reload the page.'; show('auth'); return; }
   const {data}=await sb.auth.getSession();
   session=data&&data.session?data.session:null;
-  sb.auth.onAuthStateChange((_event,s)=>{ session=s; if(s){ bootAfterSignIn(); } else { show('auth'); } });
+  sb.auth.onAuthStateChange((_event,s)=>{
+    session=s;
+    if(!s){ show('auth'); return; }
+    if(_event==='SIGNED_IN'){ bootAfterSignIn(); }
+    // TOKEN_REFRESHED / INITIAL_SESSION / USER_UPDATED: session already valid;
+    // do not re-run boot or switch screens. (Fix 2026-11-29: the old handler
+    // re-ran bootAfterSignIn on every session event, and boot ends with
+    // show('calendar'), yanking the player out of their story.)
+  });
   if(session){ await bootAfterSignIn(); } else { show('auth'); }
 }
 $('sendMagicLink').addEventListener('click',async ()=>{
