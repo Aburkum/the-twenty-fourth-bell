@@ -118,8 +118,9 @@ function qaLogRpc(fn,args,res){
 function qaLogState(where){
   try{
     var el=function(id){ var n=$(id); return n?{hidden:n.classList.contains('hidden'),textLen:(n.textContent||'').length,htmlLen:(n.innerHTML||'').length}:null; };
-    var s={where:where,seat:activeSeat,day:activeDay,chapter:chapterData?{seat:chapterData.seat,day:chapterData.day,title:chapterData.title}:null,state:state,storyView:el('storyView'),intro:el('intro'),decision:el('decision'),choiceList:el('choiceList'),check:el('check'),resolution:el('resolution'),resolutionBody:el('resolutionBody'),closing:el('closing'),lockedView:el('lockedView')};
-    var t=$('qaStateLog'); if(t) t.textContent=JSON.stringify(s,null,1).slice(0,4000);
+    var lay=function(id){ var n=$(id); if(!n) return null; var r=n.getBoundingClientRect(); var cs=null; try{ cs=getComputedStyle(n); }catch(_e){} return {x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height),top:Math.round(r.top),bottom:Math.round(r.bottom),display:cs?cs.display:null,vis:cs?cs.visibility:null,hasOffsetParent:!!n.offsetParent}; };
+    var s={where:where,seat:activeSeat,day:activeDay,chapter:chapterData?{seat:chapterData.seat,day:chapterData.day,title:chapterData.title}:null,state:state,storyView:el('storyView'),intro:el('intro'),decision:el('decision'),choiceList:el('choiceList'),check:el('check'),resolution:el('resolution'),resolutionBody:el('resolutionBody'),closing:el('closing'),lockedView:el('lockedView'),layout:{resolution:lay('resolution'),closing:lay('closing'),closeDayBtn:lay('closeDayBtn'),storyView:lay('storyView'),docScrollH:document.documentElement?document.documentElement.scrollHeight:null,winH:window.innerHeight,scrollY:window.scrollY}};
+    var t=$('qaStateLog'); if(t) t.textContent=JSON.stringify(s,null,1).slice(0,6000);
   }catch(_e){}
 }
 // Wrap sb.rpc once so every QA call is logged; behavior is unchanged (rethrows).
