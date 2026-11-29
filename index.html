@@ -624,7 +624,7 @@ async function renderParty(){
   list.forEach(s=>{
     const div=document.createElement('div'); div.className='slot';
     const isMe = session && s.user_id===session.user.id;
-    div.innerHTML='<div class="avatar">'+(s.character_name||'?').charAt(0).toUpperCase()+'</div><div><strong>'+s.character_name+'</strong><small>Level 1 '+s.character_class+(isMe?' · You':'')+'</small></div>'+(isMe?'<span style="margin-left:auto" class="badge">Ready</span>':'');
+    div.innerHTML='<div class="avatar">'+escapeHtml((s.character_name||'?').charAt(0).toUpperCase())+'</div><div><strong>'+escapeHtml(s.character_name)+'</strong><small>Level 1 '+escapeHtml(s.character_class)+(isMe?' · You':'')+'</small></div>'+(isMe?'<span style="margin-left:auto" class="badge">Ready</span>':'');
     slots.appendChild(div);
   });
   for(let i=list.length;i<4;i++){
@@ -641,7 +641,7 @@ async function renderParty(){
       jl.innerHTML='';
       clues.forEach(c=>{
         const d=document.createElement('div'); d.className='entry';
-        d.innerHTML='<div class="glyph">🔎</div><div><strong>'+c.author_character_name+' · '+c.author_class+'</strong><p>'+c.clue_text+'</p></div>';
+        d.innerHTML='<div class="glyph">🔎</div><div><strong>'+escapeHtml(c.author_character_name)+' · '+escapeHtml(c.author_class)+'</strong><p>'+escapeHtml(c.clue_text)+'</p></div>';
         jl.appendChild(d);
       });
     }
