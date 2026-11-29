@@ -175,7 +175,15 @@ async function initAuth(){
   if(!sb){ $('authMessage').textContent='Could not load the sign-in service. Check your connection and reload the page.'; show('auth'); return; }
   var d=await sb.auth.getSession();
   session=d&&d.data&&d.data.session?d.data.session:null;
-  sb.auth.onAuthStateChange(function(_event,s){ session=s; if(s){ bootAfterSignIn(); } else { partyId=null; dashboardData=null; show('auth'); } });
+  sb.auth.onAuthStateChange(function(_event,s){
+    session=s;
+    if(!s){ partyId=null; dashboardData=null; show('auth'); return; }
+    if(_event==='SIGNED_IN'){ bootAfterSignIn(); }
+    // TOKEN_REFRESHED / INITIAL_SESSION / USER_UPDATED: session already valid;
+    // do not re-run boot and do not switch screens. (Fix 2026-11-29: the old
+    // handler re-ran bootAfterSignIn on every session event, and enterParty
+    // ends with show('dashboard'), yanking the screen out of Play.)
+  });
   if(session){ await bootAfterSignIn(); } else { show('auth'); }
 }
 $('sendMagicLink').addEventListener('click',async function(){
