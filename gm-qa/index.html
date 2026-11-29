@@ -21,6 +21,15 @@
 <div class="qabanner">GM QA Mode — test data only · Disposable QA party · Not the family game</div>
 <header class="top"><div><div class="kicker">Game Master QA</div><div class="brand">The Twenty-Fourth Bell</div></div><button class="player" id="signOutBtn" aria-label="Sign out" title="Sign out">⎋</button></header>
 <main class="content">
+<div id="qaDebugBox" class="card" style="border-color:#e4bd77">
+<div class="card-title">QA diagnostics — temporary, removed after diagnosis</div>
+<div class="hint">Errors (onerror + unhandled promise rejections):</div>
+<pre id="qaErrorLog" style="white-space:pre-wrap;font-size:11px;color:#f0ada8;margin:6px 0">none</pre>
+<div class="hint">Last RPC call:</div>
+<pre id="qaLastRpc" style="white-space:pre-wrap;font-size:11px;margin:6px 0">none</pre>
+<div class="hint">Render state after last play render:</div>
+<pre id="qaStateLog" style="white-space:pre-wrap;font-size:11px;margin:6px 0">none</pre>
+</div>
 
 <section id="auth" class="screen"><div class="eyebrow">GM QA Mode</div><h1 class="heading">Sign in to test</h1><p class="sub">Sign in once with your host account. You will drive all four QA seats from this login; no separate accounts are needed.</p><div class="card"><label for="authEmail" style="display:block;font-size:13px;font-weight:700;margin-bottom:8px">Your email</label><input id="authEmail" class="field" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"><button class="primary" id="sendMagicLink" style="margin-top:12px">Send magic link →</button><p class="hint" id="authMessage" style="margin-top:12px" aria-live="polite"></p></div><p class="fineprint">QA mode only works for the host of a QA party. Anyone else sees an unauthorized message and no QA data. All QA actions are authorized server-side; nothing here touches the test, beta, or production family parties.</p></section>
 
@@ -88,6 +97,40 @@ var $=function(id){ return document.getElementById(id); };
 function escapeHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function signed(n){ return n>=0?'+'+n:String(n); }
 function shortKey(id){ var p=String(id||'').split('_'); return p.length?p[p.length-1]:id; }
+
+// ---------- TEMPORARY QA diagnostics (added Nov 29, 2026; strip after diagnosis) ----------
+function qaLogError(kind,msg){
+  try{
+    var t=$('qaErrorLog'); if(!t) return;
+    var line='['+new Date().toISOString().slice(11,19)+'Z] '+kind+': '+msg;
+    t.textContent=(t.textContent==='none'?'':t.textContent+'\n')+line;
+  }catch(_e){}
+}
+window.addEventListener('error',function(ev){ qaLogError('onerror',(ev.message||'')+' @ '+(ev.filename||'')+':'+(ev.lineno||'')+':'+(ev.colno||'')); });
+window.addEventListener('unhandledrejection',function(ev){ var r=ev.reason; qaLogError('unhandledrejection',String((r&&(r.message||r))||r)); });
+function qaLogRpc(fn,args,res){
+  try{
+    var t=$('qaLastRpc'); if(!t) return;
+    var sum; try{ sum=JSON.stringify(res); }catch(_e){ sum=String(res); }
+    t.textContent='['+new Date().toISOString().slice(11,19)+'Z] '+fn+' '+JSON.stringify(args||{})+' => '+(sum||'').slice(0,1200);
+  }catch(_e){}
+}
+function qaLogState(where){
+  try{
+    var el=function(id){ var n=$(id); return n?{hidden:n.classList.contains('hidden'),textLen:(n.textContent||'').length,htmlLen:(n.innerHTML||'').length}:null; };
+    var s={where:where,seat:activeSeat,day:activeDay,chapter:chapterData?{seat:chapterData.seat,day:chapterData.day,title:chapterData.title}:null,state:state,storyView:el('storyView'),intro:el('intro'),decision:el('decision'),choiceList:el('choiceList'),check:el('check'),resolution:el('resolution'),resolutionBody:el('resolutionBody'),closing:el('closing'),lockedView:el('lockedView')};
+    var t=$('qaStateLog'); if(t) t.textContent=JSON.stringify(s,null,1).slice(0,4000);
+  }catch(_e){}
+}
+// Wrap sb.rpc once so every QA call is logged; behavior is unchanged (rethrows).
+if(sb&&sb.rpc){
+  var _qaRpc=sb.rpc.bind(sb);
+  sb.rpc=async function(fn,args){
+    qaLogRpc(fn,args,'pending');
+    try{ var res=await _qaRpc(fn,args); qaLogRpc(fn,args,res); return res; }
+    catch(e){ qaLogRpc(fn,args,{error:String((e&&e.message)||e)}); throw e; }
+  };
+}
 
 // ---------- State ----------
 var session=null, partyId=null, partyName='', dashboardData=null;
@@ -455,6 +498,7 @@ function renderPlay(){
   renderStory();
   safeRender(renderJournalView,'journalResult');
   renderPartyView();
+  qaLogState('renderPlay-end');
 }
 function showPlayTab(tab){
   playTab=tab;
@@ -557,7 +601,7 @@ async function loadPlay(){
     for(var i=0;i<s2.days.length;i++){ if(s2.days[i].day===activeDay){ state.staged=!!s2.days[i].staged; break; } }
   }
   loadingChapter=false;
-  renderPlay();
+  try{ renderPlay(); }finally{ qaLogState('loadPlay-end'); }
 }
 
 // ---------- Story ----------
