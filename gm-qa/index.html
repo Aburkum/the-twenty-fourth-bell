@@ -610,7 +610,6 @@ async function loadPlay(){
   }
   loadingChapter=false;
   try{ renderPlay(); }finally{ qaLogState('loadPlay-end'); }
-  if(state.roll!==null) scrollToOutcome();
 }
 
 // ---------- Story ----------
@@ -652,10 +651,6 @@ function renderIntroAndChoices(){
       list.appendChild(b);
     });
   }
-}
-function scrollToOutcome(){
-  var el=$('resolution');
-  if(el && !el.classList.contains('hidden') && typeof el.scrollIntoView==='function') el.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function renderStory(){
   var decision=$('decision'), check=$('check'), res=$('resolution');
@@ -715,7 +710,7 @@ $('rollButton').addEventListener('click',async function(){
     $('dieValue').textContent=String(result.roll);
     $('rollMessage').textContent='Natural '+result.roll+'!'+(result.staged?' (STAGED ROLL — test only)':'');
     rolling=false;
-    setTimeout(function(){ renderStory(); refreshDashboardData(); scrollToOutcome(); },480);
+    setTimeout(function(){ renderStory(); refreshDashboardData(); },480);
   },1550);
 });
 function shareButtonHtml(clueKey,clueText){
