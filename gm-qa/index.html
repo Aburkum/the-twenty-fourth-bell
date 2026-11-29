@@ -281,7 +281,7 @@ function renderSeatTabs(){
       b.addEventListener('click',function(){
         if(activeSeat===letter) return;
         activeSeat=letter; persist();
-        if(pair[1]){ loadPlay(); } else { renderSeatTabs(); renderSeatCards(); }
+        if(pair[1]){ $('stagedRoll').value=''; playTab='story'; showPlayTab('story'); loadPlay(); } else { renderSeatTabs(); renderSeatCards(); }
       });
       el.appendChild(b);
     });
@@ -488,7 +488,7 @@ function renderDayPicker(){
       b.textContent='Day '+day+(day>maxDay?' 🔒':'');
       b.addEventListener('click',function(){
         if(activeDay===day) return;
-        activeDay=day; persist(); loadPlay();
+        activeDay=day; $('stagedRoll').value=''; playTab='story'; showPlayTab('story'); persist(); loadPlay();
       });
       wrap.appendChild(b);
     })(d);
@@ -502,10 +502,11 @@ function renderPlay(){
   var pill=$('playDayPill'); if(pill) pill.textContent='Day '+activeDay;
   var title=$('playTitle'); if(title) title.textContent=chapterData?chapterData.title:('Day '+activeDay);
   showPlayTab(playTab);
-  if(!chapterData||chapterData.seat!==activeSeat||chapterData.day!==activeDay){ loadPlay(); return; }
-  renderStory();
+  if(!chapterData||chapterData.seat!==activeSeat||Number(chapterData.day)!==Number(activeDay)){ loadPlay(); return; }
+  safeRender(renderStory,'storyView');
   safeRender(renderJournalView,'journalResult');
-  renderPartyView();
+  // The Party tab fetches its room only when opened. A background RPC
+  // must not change or fail the active story during a post-roll render.
   qaLogState('renderPlay-end');
 }
 function showPlayTab(tab){
@@ -514,7 +515,7 @@ function showPlayTab(tab){
   $('journalView').classList.toggle('hidden',tab!=='journal');
   $('partyView').classList.toggle('hidden',tab!=='party');
   // A stale locked card must not overlay the sub-tabs once a chapter is loaded.
-  if(chapterData&&chapterData.seat===activeSeat&&chapterData.day===activeDay){
+  if(chapterData&&chapterData.seat===activeSeat&&Number(chapterData.day)===Number(activeDay)){
     var lv=$('lockedView'); if(lv) lv.classList.add('hidden');
   }
 }
@@ -526,9 +527,9 @@ function safeRender(fn,targetId){
     if(t) t.innerHTML='<div class="warnbox">This view could not be rendered: '+escapeHtml(e&&e.message?e.message:String(e))+'</div>';
   }
 }
-$('playStoryTab').addEventListener('click',function(){ showPlayTab('story'); renderStory(); });
+$('playStoryTab').addEventListener('click',function(){ showPlayTab('story'); safeRender(renderStory,'storyView'); });
 $('playJournalTab').addEventListener('click',function(){ showPlayTab('journal'); safeRender(renderJournalView,'journalResult'); });
-$('playPartyTab').addEventListener('click',function(){ showPlayTab('party'); renderPartyView(); });
+$('playPartyTab').addEventListener('click',function(){ showPlayTab('party'); renderPartyView().catch(function(err){ console.error('QA party view:',err); $('partyJournalList').textContent='Could not load party: '+(err.message||'unknown error'); }); });
 $('backToDash').addEventListener('click',async function(){ await refreshDashboardData(); show('dashboard'); });
 $('toJournal').addEventListener('click',function(){ showPlayTab('journal'); safeRender(renderJournalView,'journalResult'); });
 
@@ -583,7 +584,7 @@ async function loadPlay(){
   }
   // Defensive: a payload for the wrong seat/day must never trigger a
   // renderPlay/loadPlay loop — show the locked view instead.
-  if(data.seat!==activeSeat||data.day!==activeDay){
+  if(data.seat!==activeSeat||Number(data.day)!==Number(activeDay)){
     loadingChapter=false;
     chapterData=null; chapterConfig=null;
     state={choice:null,roll:null,rollTotal:null,outcome:null,clue:null,completedAt:null,staged:false};
@@ -600,11 +601,22 @@ async function loadPlay(){
   chapterData=data;
   chapterConfig=buildChapterConfig(data.content||{});
   var st=data.state||{};
-  // Normalize the saved choice key (shortKey tolerates a full manifest id)
-  // and keep the server's saved result on the state, so the outcome can
-  // always be rendered even if the chapter text cannot be matched.
-  state={choice:st.choice?shortKey(st.choice):null, roll:(st.roll===null||st.roll===undefined)?null:st.roll, rollTotal:(st.roll_total===null||st.roll_total===undefined)?null:st.roll_total, outcome:st.outcome||null, clue:st.clue||null, completedAt:st.completed_at||null, staged:false};
+  // The dashboard and chapter RPCs are independent sources. Some deployed
+  // chapter RPC versions omit saved fields even while the dashboard has them.
+  // Reconcile without discarding a persisted decision on chapter reload.
   var s2=activeSeatObj();
+  var dayRow=((s2&&s2.days)||[]).find(function(d){return Number(d.day)===Number(activeDay);})||{};
+  function savedField(key){ return st[key]!==null&&st[key]!==undefined ? st[key] : dayRow[key]; }
+  var savedChoice=savedField('choice'), savedRoll=savedField('roll');
+  state={
+    choice:savedChoice?shortKey(savedChoice):null,
+    roll:savedRoll===undefined||savedRoll===null?null:Number(savedRoll),
+    rollTotal:savedField('roll_total')==null?null:Number(savedField('roll_total')),
+    outcome:savedField('outcome')||null,
+    clue:savedField('clue')||null,
+    completedAt:savedField('completed_at')||null,
+    staged:!!savedField('staged')
+  };
   if(s2&&(s2.days||[])){
     for(var i=0;i<s2.days.length;i++){ if(s2.days[i].day===activeDay){ state.staged=!!s2.days[i].staged; break; } }
   }
@@ -710,7 +722,12 @@ $('rollButton').addEventListener('click',async function(){
     $('dieValue').textContent=String(result.roll);
     $('rollMessage').textContent='Natural '+result.roll+'!'+(result.staged?' (STAGED ROLL — test only)':'');
     rolling=false;
-    setTimeout(function(){ renderStory(); refreshDashboardData(); },480);
+    setTimeout(async function(){
+      // Render the result immediately from the committed RPC response, then
+      // refresh server state before trying the next chapter.
+      safeRender(renderStory,'storyView');
+      try{ await refreshDashboardData(); }catch(e){ console.error('QA refresh:',e); }
+    },480);
   },1550);
 });
 function shareButtonHtml(clueKey,clueText){
@@ -780,7 +797,7 @@ function renderClosing(){
   // A server-saved choice is always a finished decision: check choices are
   // stored with their roll, no-roll choices need none. Only an in-session,
   // not-yet-rolled check choice (config present, roll null) is unfinished.
-  var done=!!state.choice&&(c?(c.kind==='no_roll'||state.roll!==null):true);
+  var done=!!state.choice&&(state.roll!==null || (c&&c.kind==='no_roll') || (!c&&!!state.clue));
   if(!done){ el.classList.add('hidden'); el.innerHTML=''; return; }
   var closeLabel=activeDay===1?'Close the first hour ✓':('Close Day '+activeDay+' ✓');
   var doneLabel=activeDay===1?'✓ The first hour is complete.':'✓ Day '+activeDay+' is complete.';
