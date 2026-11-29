@@ -523,8 +523,20 @@ function showPlayTab(tab){
 // show the error in the view so a broken render is visible, not empty.
 function safeRender(fn,targetId){
   try{ fn(); }catch(e){
+    console.error('GM QA render error:',e);
     var t=$(targetId);
-    if(t) t.innerHTML='<div class="warnbox">This view could not be rendered: '+escapeHtml(e&&e.message?e.message:String(e))+'</div>';
+    if(t){
+      var msg='This view could not be rendered: '+(e&&e.message?e.message:String(e));
+      // Never replace the story container: that would delete the buttons
+      // and event handlers needed to recover without a full reload.
+      if(targetId==='storyView'){
+        var banner=$('qaStoryError');
+        if(!banner){ banner=document.createElement('div'); banner.id='qaStoryError'; banner.className='warnbox'; t.prepend(banner); }
+        banner.textContent=msg;
+      } else {
+        t.textContent=msg;
+      }
+    }
   }
 }
 $('playStoryTab').addEventListener('click',function(){ showPlayTab('story'); safeRender(renderStory,'storyView'); });
