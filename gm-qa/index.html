@@ -655,7 +655,7 @@ function renderIntroAndChoices(){
 }
 function scrollToOutcome(){
   var el=$('resolution');
-  if(el && !el.classList.contains('hidden')) el.scrollIntoView({behavior:'smooth',block:'start'});
+  if(el && !el.classList.contains('hidden') && typeof el.scrollIntoView==='function') el.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function renderStory(){
   var decision=$('decision'), check=$('check'), res=$('resolution');
