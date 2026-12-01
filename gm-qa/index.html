@@ -31,7 +31,7 @@
 <div class="row"><div class="eyebrow" id="dashEyebrow">GM QA · Dashboard</div><span class="pill" id="dashPartyPill">QA party</span></div>
 <h1 class="heading" id="dashTitle">Where everyone stands</h1>
 <p class="sub" id="dashSub">Four seats, one login. Pick a seat to play its story, or manage seats below.</p>
-<div class="seattabs" id="seatTabs"></div>
+<div id="missingSeatsNotice" class="warnbox hidden" role="alert"><strong>This QA party has no playable character seats.</strong><p>The selected QA party contains no configured characters. Your earlier test data has not been reset.</p><p>You can switch to another existing party or create a separate disposable QA party, leaving this one intact for investigation.</p><button class="secondary" id="qaChooseParty">Choose a different QA party</button><button class="secondary" id="qaFreshParty" style="margin-top:9px">Create a fresh QA party</button><p id="qaRecoverMsg" class="hint" aria-live="polite"></p></div><div class="seattabs" id="seatTabs"></div>
 <div class="row" style="margin:6px 0 2px"><strong style="font-family:Georgia,serif;font-size:17px">Seats</strong><button class="secondary" id="playCurrentSeat" style="width:auto;padding:8px 14px">▶ Play selected seat</button></div>
 <div id="seatCards"></div>
 <div class="section-title" style="font-size:17px;font-family:Georgia,serif;margin:18px 0 9px;color:var(--gold2)">The Lantern Archive — party room</div>
@@ -121,7 +121,7 @@ function show(tab){
   document.querySelectorAll('.tab').forEach(function(e){ e.classList.toggle('active', e.dataset.tab===tab); });
   window.scrollTo({top:0,behavior:'instant'});
   if(tab==='dashboard') renderDashboard();
-  if(tab==='play') renderPlay();
+  if(tab==='play'){if(!seatByLetter(activeSeat)){show('dashboard');return;}renderPlay();}
 }
 document.querySelectorAll('.tab').forEach(function(b){ b.addEventListener('click',function(){ if(partyId) show(b.dataset.tab); }); });
 $('signOutBtn').addEventListener('click',signOut);
@@ -193,6 +193,25 @@ function renderPartyPick(rows){
     list.appendChild(p);
   }
 }
+$('qaChooseParty').addEventListener('click',async function(){
+  var r=await sb.rpc('qa_list_parties');
+  if(r.error){$('qaRecoverMsg').textContent='Could not list QA parties: '+r.error.message;return;}
+  renderPartyPick(r.data||[]);
+  show('partyPick');
+});
+$('qaFreshParty').addEventListener('click',async function(){
+  var btn=$('qaFreshParty'),msg=$('qaRecoverMsg');
+  btn.disabled=true;msg.textContent='Creating a separate disposable QA party…';
+  var name='GM QA — Recovery '+new Date().toISOString().slice(0,10);
+  var r=await sb.rpc('qa_create_party',{p_name:name});
+  btn.disabled=false;
+  if(r.error||!r.data){msg.textContent='Could not create party: '+((r.error&&r.error.message)||'unknown error');return;}
+  await enterParty(r.data,name);
+  if(!validSeats().length){
+    show('dashboard');
+    $('qaRecoverMsg').textContent='The new party also has no characters. The server-side QA party creation function must be repaired. No original test data was deleted.';
+  }
+});
 $('createPartyBtn').addEventListener('click',async function(){
   var name=($('newPartyName').value||'').trim()||'GM QA — Disposable Test Party';
   var msg=$('partyPickMsg'); msg.textContent='Creating…';
@@ -221,9 +240,10 @@ $('refreshDash').addEventListener('click',async function(){
 });
 
 // ---------- Dashboard ----------
+function validSeats(){return dashboardData&&Array.isArray(dashboardData.seats)?dashboardData.seats.filter(function(x){return x&&"ABCD".includes(x.seat)&&x.character_name&&x.character_class;}):[];}
 function seatByLetter(letter){
-  if(!dashboardData||!dashboardData.seats) return null;
-  for(var i=0;i<dashboardData.seats.length;i++){ if(dashboardData.seats[i].seat===letter) return dashboardData.seats[i]; }
+  var seats=validSeats();
+  for(var i=0;i<seats.length;i++){ if(seats[i].seat===letter) return seats[i]; }
   return null;
 }
 function renderSeatTabs(){
@@ -235,7 +255,8 @@ function renderSeatTabs(){
       var s=seatByLetter(letter);
       var b=document.createElement('button');
       b.type='button'; b.className='seattab'+(activeSeat===letter?' active':'');
-      b.innerHTML='Seat '+letter+'<small>'+escapeHtml(s?(s.character_name+' · '+s.character_class):'—')+'</small>';
+      b.innerHTML='Seat '+letter+'<small>'+escapeHtml(s?(s.character_name+' · '+s.character_class):'Not configured')+'</small>';
+      b.disabled=!s;
       b.addEventListener('click',function(){
         if(activeSeat===letter) return;
         activeSeat=letter; persist();
@@ -247,6 +268,10 @@ function renderSeatTabs(){
 }
 function renderDashboard(){
   if(!dashboardData){ return; }
+  var seats=validSeats();
+  $("missingSeatsNotice").classList.toggle("hidden",seats.length!==0);
+  if(seats.length&&!seatByLetter(activeSeat)){activeSeat=seats[0].seat;persist();}
+  $("playCurrentSeat").disabled=!seatByLetter(activeSeat);
   renderSeatTabs();
   renderSeatCards();
   renderPartyRoom();
@@ -290,7 +315,7 @@ function renderSeatCards(){
     })(s.seat);
   });
   var playBtn=$('playCurrentSeat');
-  if(playBtn) playBtn.onclick=function(){ loadPlay(); show('play'); };
+  if(playBtn) playBtn.onclick=function(){ if(!seatByLetter(activeSeat)){show('dashboard');return;} loadPlay(); show('play'); };
 }
 async function configureSeat(seat){
   var cls=$('cfgClass'+seat).value;
@@ -496,6 +521,7 @@ async function loadPlay(){
   // would race the chapter state. A guarded call just waits for the
   // in-flight one, which renders at the end.
   if(loadingChapter) return;
+  if(!seatByLetter(activeSeat)){ chapterData=null;chapterConfig=null;show('dashboard');return; }
   loadingChapter=true;
   bellSeq=[]; groupSel={}; snowSel=null; revealedInspect={}; ownSeatKey=null; archiveRoom=null;
   renderSeatTabs(); renderDayPicker();
