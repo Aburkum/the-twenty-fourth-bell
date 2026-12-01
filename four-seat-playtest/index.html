@@ -17,11 +17,11 @@
 </style>
 </head>
 <body>
-<div class="shell"><div role="status" style="padding:10px 15px;background:#493b28;color:#ffedb9;text-align:center;font-size:12px;font-weight:700;letter-spacing:.07em">FOUR-SEAT PLAYTEST · SEPARATE TEST PARTY · NOT THE FAMILY CAMPAIGN</div>
-<header class="top"><div><div class="kicker">An advent adventure</div><div class="brand">The Twenty-Fourth Bell</div></div><button class="player" id="profileLink" aria-label="Open character dossier">?</button></header>
+<div class="shell"><div role="status" style="padding:10px 15px;background:#493b28;color:#ffedb9;text-align:center;font-size:12px;font-weight:700;letter-spacing:.07em">ONE-LOGIN GM PLAYTEST · FOUR CHARACTERS · FAMILY DATA UNTOUCHED</div>
+<header class="top"><div><div class="kicker">An advent adventure</div><div class="brand">The Twenty-Fourth Bell</div></div><button class="player" id="profileLink" aria-label="Open character dossier">?</button></header><div id="testSeatSwitcher" style="display:none;padding:12px 18px;background:#203044;border-bottom:1px solid #6b7d8f"><div style="font-size:12px;font-weight:750;margin-bottom:8px;color:#f4dfab">Switch test character</div><div id="testSeatButtons" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px"></div><div id="testStatus" aria-live="polite" role="status" style="font-size:12px;color:#e3d4b1;margin-top:8px"></div></div>
 <div class="soundbar" aria-label="Audio controls"><button class="sound-btn" id="fxToggle" aria-pressed="true" type="button">🔊 Effects on</button><button class="sound-btn" id="musicToggle" aria-pressed="true" type="button">♫ Music on</button><span class="soundstatus" id="audioStatus" role="status" aria-live="polite">Day 1 · The Favor · starts when you open Day 1</span><audio id="ambientTrack" preload="none" loop src="../audio/day01_theme.mp3"></audio></div>
 <main class="content">
-<section id="auth" class="screen"><div class="eyebrow">The Twenty-Fourth Bell</div><h1 class="heading">Sign in to play</h1><p class="sub">This is a separate four-player test of the real game. Sign in with one of the four playtest email accounts. Your family campaign will not be accessed.</p><div class="card"><label for="authEmail" style="display:block;font-size:13px;font-weight:700;margin-bottom:8px">Your email</label><input id="authEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" style="width:100%;padding:12px;border-radius:10px;border:1px solid #657687;background:#122335;color:#eae8df;font-size:15px"><button class="primary" id="sendMagicLink" style="margin-top:12px">Send magic link →</button><p class="hint" id="authMessage" style="margin-top:12px" aria-live="polite"></p></div><p class="fineprint">Only authorized playtest accounts can enter. This page refuses to load the family party.</p></section>
+<section id="auth" class="screen"><div class="eyebrow">The Twenty-Fourth Bell</div><h1 class="heading">Sign in to play</h1><p class="sub">This is a separate four-player test of the real game. Sign in using your usual host email. You can play four characters with one login in this isolated test campaign.</p><div class="card"><label for="authEmail" style="display:block;font-size:13px;font-weight:700;margin-bottom:8px">Your email</label><input id="authEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" style="width:100%;padding:12px;border-radius:10px;border:1px solid #657687;background:#122335;color:#eae8df;font-size:15px"><button class="primary" id="sendMagicLink" style="margin-top:12px">Send magic link →</button><p class="hint" id="authMessage" style="margin-top:12px" aria-live="polite"></p></div><p class="fineprint">Only authorized playtest accounts can enter. This page refuses to load the family party.</p></section>
 <section id="choose" class="screen"><div class="eyebrow">Choose your adventurer</div><h1 class="heading">Who are you?</h1><p class="sub">Four seats, six classes. Pick one. Every class has a finished Day 1 story.</p><div class="choices" id="classList"></div><p class="hint" id="chooseMessage" style="margin-top:12px" aria-live="polite"></p><div class="card"><div class="card-title">Your character name</div><input id="charName" type="text" autocomplete="off" maxlength="30" placeholder="e.g. Paco" style="width:100%;padding:12px;border-radius:10px;border:1px solid #657687;background:#122335;color:#eae8df;font-size:15px"><p class="hint" style="margin-top:8px">This is the name the party will see. Pick the class first, then type a name and confirm.</p><button class="primary" id="claimSeat" style="margin-top:12px" disabled>Claim this seat →</button></div><button class="secondary" id="signOutFromChoose" style="margin-top:12px">Sign out</button></section>
 <section id="calendar" class="screen active"><div class="eyebrow">Bellwether · December</div><h1 class="heading">Twenty-four doors.<br>One missing bell.</h1><p class="sub">A little mystery each day. A different perspective for every adventurer.</p><div class="hero" role="img" aria-label="Stylized snowy village at night with a clock tower"><span class="moon"></span><span class="hill"></span><div class="village"><div class="house"></div><div class="tower"></div><div class="house"></div><div class="house"></div></div><div class="hero-label">Every secret has its hour</div></div><div class="row" style="margin:0 0 12px"><strong style="font-family:Georgia,serif;font-size:19px">Your advent calendar</strong><span class="pill">1 of 24</span></div><div class="calendar" id="doors" aria-label="24 day advent calendar"></div><p class="fineprint">Your adventure begins on December 1. New chapters open as the story continues through the twenty-four hours of Bellwether.</p><button class="primary" style="margin-top:16px" id="startStory">Open Day 1 · The Favor →</button></section>
 <section id="story" class="screen"><div class="row"><div class="eyebrow" id="storyEyebrow">December 1 · Paco's story</div><span class="pill">Day 1</span></div><h1 class="heading">The Favor</h1><div class="hero" role="img" aria-label="Bellwether snowy rooftops under the bell tower"><span class="moon"></span><span class="hill"></span><div class="village"><div class="house"></div><div class="tower"></div><div class="house"></div><div class="house"></div></div><div class="hero-label">A town without a bell</div></div><div id="placeholderStory" class="hidden"><div class="card"><div class="card-title">Day 1 · Placeholder</div><p class="hint">This class does not have a finished Day 1 story yet. This is a temporary placeholder so you can try the shared journal.</p><p class="story-copy" style="font-size:15px">You arrive in Bellwether as the light fades. The stone bell tower stands empty, yet every villager you ask insists they heard the bell ring this morning.</p><button class="secondary" id="placeholderObserve">Look closer at the tower</button><div id="placeholderResult" class="hidden" style="margin-top:12px"><div class="outcome-neutral"><strong>You notice something.</strong><p>The bell tower is empty, but the villagers clearly remember hearing it ring. Something does not add up.</p><p><strong>Discovery:</strong> The bell tower is empty, though villagers recall hearing it ring this morning.</p></div><div class="share-row"><button class="secondary" id="placeholderShare">Share discovery with party →</button></div><p class="hint" id="placeholderShareMsg" style="margin-top:8px"></p></div></div></div>
@@ -168,10 +168,11 @@ function clueKeyFor(key){
 async function loadChapter(){
   if(!sb||!mySeat) return false;
   try{
-    const {data,error}=await sb.rpc('get_chapter',{p_day:1});
-    if(error||!data||!data.content){ chapterData=null; chapterConfig=null; return false; }
-    chapterData=data;
-    chapterConfig=buildChapterConfig(data.content);
+    const {data,error}=await sb.rpc('qa_get_chapter',{p_party_id:FOUR_SEAT_TEST_PARTY_ID,p_seat:activeTestSeat,p_day:1});
+    if(error||!data||!data.content){ chapterData=null; chapterConfig=null; setTestStatus('Chapter failed: '+((error&&error.message)||'missing content'));return false; }
+    chapterData=data;chapterConfig=buildChapterConfig(data.content);
+    const st=data.state||{};
+    state={choice:st.choice?shortKey(st.choice):null,roll:st.roll==null?null:Number(st.roll),completedAt:st.completed_at||null};
     return true;
   }catch(_e){ chapterData=null; chapterConfig=null; return false; }
 }
@@ -189,9 +190,8 @@ let session=null, party=null, mySeat=null;
 let state={choice:null, roll:null, completedAt:null};
 let pickedClass=null, sharing=false, rolling=false, completing=false;
 
-function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(_e){}}
-function loadLocal(){try{const loaded=JSON.parse(localStorage.getItem(KEY)||'null');if(loaded&&typeof loaded==='object')state={choice:state.choice,roll:state.roll,completedAt:state.completedAt,...loaded}}catch(_e){}}
-loadLocal();
+function saveLocal(){} // Test progress is authoritative in qa_player_state.
+function loadLocal(){} // Never import a different seat's browser state.
 
 // Remember a character's deliberate transition from the shared Archive to
 // the ending. Scoped to their account, party and seat; never a puzzle solve.
@@ -274,116 +274,69 @@ $('sendMagicLink').addEventListener('click',async ()=>{
 });
 async function signOut(){
   if(sb){ try{ await sb.auth.signOut(); }catch(_e){} }
-  session=null; mySeat=null; party=null; state={choice:null,roll:null,completedAt:null}; pickedClass=null;
-  show('auth');
+  session=null; mySeat=null; party=null;qaDashboard=null;state={choice:null,roll:null,completedAt:null};pickedClass=null;
+  $('testSeatSwitcher').style.display='none';show('auth');
 }
 $('signOutFromChoose').addEventListener('click',signOut);
 
-// ---------- Party + seat ----------
-// A dedicated party is mandatory. Never silently open whichever party is first.
-// Security/isolation is enforced by Supabase RLS, not the party name.
+// ---------- Host-authorized, seat-aware production-style playtest ----------
 const FOUR_SEAT_TEST_PARTY_ID='f42a7a62-6949-4ee9-9d03-4fc243b0053d';
-async function bootAfterSignIn(){
-  const {data:partyRows,error:partyErr}=await sb.from('parties')
-    .select('id,name').eq('id',FOUR_SEAT_TEST_PARTY_ID).limit(1);
-  if(partyErr||!partyRows||partyRows.length!==1){
-    party=null;mySeat=null;
-    $('authMessage').textContent=partyErr
-      ?'Could not load the playtest party: '+partyErr.message
-      :'The separate playtest party is not provisioned or is not accessible to this account. No family party was loaded.';
-    show('auth');return;
-  }
-  party=partyRows[0];
-  const {data:seatRows}=await sb.from('players').select('*').eq('party_id',party.id).eq('user_id',session.user.id).limit(1);
-  mySeat=(seatRows&&seatRows.length)?seatRows[0]:null;
-  renderIdentity();
-  if(!mySeat){ await renderChoose(); show('choose'); return; }
-  await loadServerState();
-  await loadChapter();
-  show('calendar');
+let activeTestSeat='A', qaDashboard=null, testLoading=false;
+function setTestStatus(message){const el=$('testStatus');if(el)el.textContent=message||'';}
+async function refreshTestDashboard(){
+  const {data,error}=await sb.rpc('qa_get_dashboard',{p_party_id:FOUR_SEAT_TEST_PARTY_ID});
+  if(error||!data||!Array.isArray(data.seats)||data.seats.length!==4)
+    throw new Error('Four playtest seats unavailable: '+((error&&error.message)||'seat data missing'));
+  qaDashboard=data;return data;
 }
-async function renderChoose(){
-  const {data:takenRows}=await sb.from('players').select('character_class,character_name').eq('party_id',party.id);
-  const taken={};
-  (takenRows||[]).forEach(r=>{ taken[r.character_class]=r.character_name; });
-  const list=$('classList'); list.innerHTML='';
-  pickedClass=null; $('claimSeat').disabled=true; $('charName').value='';
-  CLASSES.forEach(c=>{
-    const b=document.createElement('button');
-    b.type='button';
-    const isTaken=!!taken[c.key];
-    b.className='choice class-pick'+(isTaken?' taken':'');
-    b.innerHTML='<strong>'+c.name+'</strong><small>'+c.desc+'</small>'+(isTaken?'<small class="class-tag">Taken by '+taken[c.key]+'</small>':'');
-    b.disabled=isTaken;
-    b.addEventListener('click',()=>{
-      pickedClass=c.key;
-      document.querySelectorAll('.class-pick').forEach(x=>x.classList.remove('picked'));
-      b.classList.add('picked');
-      $('charName').value = (c.key==='Rogue') ? 'Paco' : '';
-      $('claimSeat').disabled=false;
-      $('chooseMessage').textContent='';
-    });
-    list.appendChild(b);
+function testActor(seat){
+  const actor=qaDashboard&&Array.isArray(qaDashboard.seats)?qaDashboard.seats.find(x=>x.seat===seat):null;
+  return actor?{id:'qa-'+seat,seat:seat,user_id:session.user.id,character_name:actor.character_name,character_class:actor.character_class}:null;
+}
+function renderTestSeats(){
+  const target=$('testSeatButtons');target.innerHTML='';
+  ['A','B','C','D'].forEach(seat=>{
+    const actor=testActor(seat),b=document.createElement('button');
+    b.type='button';b.className='secondary';b.disabled=!actor||testLoading;
+    b.style.cssText='min-width:0;padding:9px 2px;font-size:11px;'+(seat===activeTestSeat?'border-color:#e4bd77;background:#394758;':'');
+    b.textContent=actor?seat+' '+actor.character_class:seat+' unavailable';
+    b.addEventListener('click',()=>switchTestSeat(seat));target.appendChild(b);
   });
 }
-$('claimSeat').addEventListener('click',async ()=>{
-  if(!pickedClass) return;
-  const name=($('charName').value||'').trim();
-  if(!name){ $('chooseMessage').textContent='Type a character name first.'; return; }
-  $('claimSeat').disabled=true;
-  $('chooseMessage').textContent='Claiming your seat…';
-  const {data,error}=await sb.from('players').insert({party_id:party.id,user_id:session.user.id,character_class:pickedClass,character_name:name}).select().single();
-  if(error){
-    $('chooseMessage').textContent='Could not claim that seat: '+(error.message||'someone may have just taken it. Reload to see the latest seats.');
-    $('claimSeat').disabled=false;
-    await renderChoose();
-    return;
-  }
-  mySeat=data;
-  renderIdentity();
-  await loadServerState();
-  await loadChapter();
-  show('calendar');
-});
-
-// ---------- Server state + migration ----------
-async function loadServerState(){
-  const {data:rows}=await sb.from('player_state').select('*').eq('player_id',mySeat.id).eq('day',1).limit(1);
-  if(rows&&rows.length){
-    const r=rows[0];
-    state={choice:r.choice||null, roll:(r.roll===null||r.roll===undefined)?null:r.roll, completedAt:r.completed_at||null};
-    saveLocal();
-    return;
-  }
-  // No server state yet. If this browser already played Day 1 (v0.2 local save), migrate it once.
-  // Only Paco (Rogue) has a real v0.2 local story. Other classes start fresh
-  // as placeholders; never copy Paco's local roll into another character.
-  const localChoice=state.choice, localRoll=state.roll;
-  if(localChoice && isRogue()){
-    const cfg=activeConfig();
-    const clue = localChoice==='honest' ? honestClueText() : (cfg[localChoice]?cfg[localChoice].clue:null);
-    const total = (localChoice!=='honest' && localRoll!==null) ? localRoll + cfg[localChoice].mod : null;
-    const outcome = (localChoice!=='honest' && total!==null) ? (total>=cfg[localChoice].dc?'success':'complication') : null;
-    const {error}=await sb.from('player_state').insert({player_id:mySeat.id,user_id:session.user.id,party_id:party.id,day:1,choice:localChoice,roll:localRoll,roll_total:total,outcome:outcome,clue:clue});
-    if(!error){ saveLocal(); return; }
-    // If the insert failed (e.g. a row was created meanwhile), reload from the server.
-    const {data:rows2}=await sb.from('player_state').select('*').eq('player_id',mySeat.id).eq('day',1).limit(1);
-    if(rows2&&rows2.length){ const r=rows2[0]; state={choice:r.choice||null,roll:(r.roll===null||r.roll===undefined)?null:r.roll,completedAt:r.completed_at||null}; saveLocal(); return; }
-  }
-  state={choice:null,roll:null,completedAt:null};
-  saveLocal();
+async function switchTestSeat(seat){
+  if(testLoading||!['A','B','C','D'].includes(seat)||!testActor(seat))return;
+  testLoading=true;activeTestSeat=seat;mySeat=testActor(seat);
+  chapterData=null;chapterConfig=null;state={choice:null,roll:null,completedAt:null};
+  archiveRoom=null;archiveTheorySaved=false;bellSeq=[];groupSel={};snowSel=null;revealedInspect={};ownSeatKey=null;
+  $('closing').innerHTML='';$('closing').classList.add('hidden');
+  renderIdentity();renderTestSeats();setTestStatus('Loading '+mySeat.character_class+'…');
+  try{
+    if(!(await loadChapter()))return;
+    localStorage.setItem('bell-solo-gm-seat',seat);
+    setTestStatus('Playing '+mySeat.character_name+' · Seat '+seat);
+    show('calendar');
+  }catch(e){setTestStatus('Could not load seat: '+(e.message||String(e)));}
+  finally{testLoading=false;renderTestSeats();}
 }
-// Save a no-roll choice (any class). The clue comes from the manifest config.
+async function bootAfterSignIn(){
+  try{
+    party={id:FOUR_SEAT_TEST_PARTY_ID,name:'Bellwether Four Seat Playtest 2026'};
+    await refreshTestDashboard();
+    $('testSeatSwitcher').style.display='block';
+    const saved=localStorage.getItem('bell-solo-gm-seat');
+    await switchTestSeat(['A','B','C','D'].includes(saved)?saved:'A');
+  }catch(e){
+    party=null;mySeat=null;$('testSeatSwitcher').style.display='none';
+    $('authMessage').textContent='Host-only playtest unavailable: '+(e.message||String(e));show('auth');
+  }
+}
+$('claimSeat').disabled=true; // No player registration in host-only playtest.
+$('signOutFromChoose').addEventListener('click',signOut);
 async function saveNoRollChoice(key){
-  const cfg=activeConfig()[key];
-  const clue=cfg?cfg.clue:'';
-  const {error}=await sb.from('player_state').upsert({player_id:mySeat.id,user_id:session.user.id,party_id:party.id,day:1,choice:key,roll:null,roll_total:null,outcome:null,clue:clue},{onConflict:'player_id,day'});
-  if(error){ $('rollMessage').textContent='Could not save your choice. Please try again.'; return false; }
-  state={choice:key,roll:null,completedAt:state.completedAt};
-  saveLocal();
-  return true;
+  const {data,error}=await sb.rpc('qa_save_choice',{p_party_id:FOUR_SEAT_TEST_PARTY_ID,p_seat:activeTestSeat,p_day:1,p_choice:key});
+  if(error||!data){setTestStatus('Choice save failed: '+((error&&error.message)||'unknown error'));return false;}
+  state.choice=key;state.roll=null;return true;
 }
-
 // ---------- Story ----------
 function isRogue(){ return !!(mySeat && mySeat.character_class==='Rogue'); }
 function setChoice(choice){
@@ -446,7 +399,7 @@ function renderStory(){
   ph.classList.add('hidden'); intro.classList.remove('hidden');
   renderIntroAndChoices();
   decision.classList.toggle('hidden',!!state.choice);check.classList.add('hidden');res.classList.add('hidden');
-  if(!state.choice)return;
+  if(!state.choice){$('closing').classList.add('hidden');$('closing').innerHTML='';return;}
   const c0=activeConfig()[state.choice];
   if(c0 && c0.kind==='no_roll'){
     $('resolutionBody').innerHTML='<div class="outcome-neutral"><strong>You choose this path.</strong><p>'+escapeHtml(c0.success)+'</p><p><strong>New clue:</strong> '+escapeHtml(c0.clue)+'</p></div>'+shareButtonHtml(clueKeyFor(state.choice),c0.clue);
@@ -462,7 +415,7 @@ $('rollButton').addEventListener('click',async ()=>{
   if(rolling||state.roll!==null||!state.choice||(cc&&cc.kind==='no_roll'))return;
   rolling=true;playEffect('dice');
   $('rollButton').disabled=true;$('rollButton').textContent='Rolling…';$('rollMessage').textContent='The die tumbles…';
-  const {data,error}=await sb.rpc('roll_day1_check',{p_choice:state.choice});
+  const {data,error}=await sb.rpc('qa_roll',{p_party_id:FOUR_SEAT_TEST_PARTY_ID,p_seat:activeTestSeat,p_day:1,p_choice:state.choice});
   if(error||!data||!data.length){
     $('rollMessage').textContent='The roll could not be saved. Please try again.';
     $('rollButton').disabled=false;$('rollButton').textContent='🎲 Roll the d20';rolling=false;return;
@@ -480,8 +433,9 @@ function shareButtonHtml(clueKey,clueText){
 // show the button as already shared instead of offering to share again.
 async function refreshShareState(btn, clueKey, msgEl){
   if(!btn||!party) return;
-  const {data:existing}=await sb.from('shared_journal').select('id').eq('party_id',party.id).eq('clue_key',clueKey).limit(1);
-  if(existing&&existing.length){
+  try{await refreshTestDashboard();}catch(_e){}
+  const existing=(qaDashboard&&qaDashboard.shared_journal||[]).filter(c=>c.clue_key===clueKey);
+  if(existing.length){
     btn.disabled=true; btn.textContent='Shared ✓';
     if(msgEl) msgEl.textContent='Shared to the party journal.';
   }
@@ -500,10 +454,16 @@ function wireShareButton(){
 }
 async function shareClue(clueKey,clueText){
   if(!mySeat||!party) return false;
-  const {data:existing}=await sb.from('shared_journal').select('id').eq('party_id',party.id).eq('clue_key',clueKey).limit(1);
-  if(existing&&existing.length) return true;
-  const {error}=await sb.from('shared_journal').insert({party_id:party.id,author_user_id:session.user.id,author_character_name:mySeat.character_name,author_class:mySeat.character_class,clue_key:clueKey,clue_text:clueText});
-  return !error;
+  try{
+    await refreshTestDashboard();
+    if((qaDashboard.shared_journal||[]).some(c=>c.clue_key===clueKey))return true;
+    const theory=clueKey==='day1_archive_theory_qa-D';
+    const {data,error}=await sb.rpc(theory?'playtest_share_theory':'qa_share_clue',theory
+      ?{p_party_id:FOUR_SEAT_TEST_PARTY_ID,p_note:clueText}
+      :{p_party_id:FOUR_SEAT_TEST_PARTY_ID,p_seat:activeTestSeat,p_day:1,p_clue_key:clueKey,p_clue_text:clueText});
+    if(error||!data){setTestStatus('Share failed: '+((error&&error.message)||'unknown error'));return false;}
+    await refreshTestDashboard();return true;
+  }catch(e){setTestStatus('Share failed: '+(e.message||String(e)));return false;}
 }
 function renderOutcome(c,die){
   const total=die+c.mod,pass=total>=c.dc;
@@ -561,7 +521,7 @@ async function completeDay1(){
   const btn=$('closeHourBtn'), msg=$('closeHourMsg');
   if(btn){ btn.disabled=true; btn.textContent='Closing the hour…'; }
   try{
-    const {data,error}=await sb.rpc('complete_day1');
+    const {data,error}=await sb.rpc('qa_complete_day',{p_party_id:FOUR_SEAT_TEST_PARTY_ID,p_seat:activeTestSeat,p_day:1});
     if(error||!data||!data.length){ throw new Error((error&&error.message)||'no result'); }
     state.completedAt=data[0].completed_at; saveLocal(); renderClosing();
   }catch(_e){
@@ -626,44 +586,28 @@ function renderProfile(){
   if(sub) sub.textContent='Level 1 · Your Day 1 story is live on the Story tab. Dossier stats are still being written.';
 }
 async function renderParty(){
-  const slots=$('partySlots'); if(!slots||!party) return;
-  const {data:seats}=await sb.from('players').select('*').eq('party_id',party.id).order('claimed_at',{ascending:true});
-  const {data:clues}=await sb.from('shared_journal').select('*').eq('party_id',party.id).order('created_at',{ascending:true});
+  const slots=$('partySlots');if(!slots||!party)return;
+  try{await refreshTestDashboard();}catch(e){setTestStatus(e.message);return;}
+  const seats=qaDashboard.seats||[],clues=qaDashboard.shared_journal||[];
   slots.innerHTML='';
-  const list=(seats||[]).slice(0,4);
-  list.forEach(s=>{
-    const div=document.createElement('div'); div.className='slot';
-    const isMe = session && s.user_id===session.user.id;
-    div.innerHTML='<div class="avatar">'+escapeHtml((s.character_name||'?').charAt(0).toUpperCase())+'</div><div><strong>'+escapeHtml(s.character_name)+'</strong><small>Level 1 '+escapeHtml(s.character_class)+(isMe?' · You':'')+'</small></div>'+(isMe?'<span style="margin-left:auto" class="badge">Ready</span>':'');
-    slots.appendChild(div);
+  seats.forEach(seat=>{
+    const el=document.createElement('div');el.className='slot';
+    el.innerHTML='<div class="avatar">'+escapeHtml(seat.character_name.charAt(0).toUpperCase())+'</div><div><strong>'+escapeHtml(seat.character_name)+'</strong><small>Level 1 '+escapeHtml(seat.character_class)+(seat.seat===activeTestSeat?' · You':'')+'</small></div>';
+    slots.appendChild(el);
   });
-  for(let i=list.length;i<4;i++){
-    const div=document.createElement('div'); div.className='slot';
-    div.innerHTML='<div class="avatar">?</div><div><strong>Open player slot</strong><small>A class and story yet to be chosen</small></div>';
-    slots.appendChild(div);
-  }
-  const count=(clues||[]).length;
-  archiveTheorySaved=(clues||[]).some(c=>c.clue_key==='day1_archive_theory_'+mySeat.id);
-  const jl=$('sharedJournalList');
-  if(jl){
-    if(!count){ jl.innerHTML='<div class="hint">Nothing shared yet. When someone shares a discovery, it appears here for the whole party.</div>'; }
-    else{
-      jl.innerHTML='';
-      clues.forEach(c=>{
-        const d=document.createElement('div'); d.className='entry';
-        d.innerHTML='<div class="glyph">🔎</div><div><strong>'+escapeHtml(c.author_character_name)+' · '+escapeHtml(c.author_class)+'</strong><p>'+escapeHtml(c.clue_text)+'</p></div>';
-        jl.appendChild(d);
-      });
-    }
-  }
-  const canEnter=renderArchiveAccess();
-  if(canEnter){
-    const others=list.filter(p=>!mySeat||p.id!==mySeat.id).map(p=>p.character_name+' ('+p.character_class+')');
-    $('partyMeetingNames').textContent=others.length?'You recognize your fellow travelers: '+others.join(', ')+'.':'Other travelers are expected, though none has arrived yet. Your part of the cabinet is ready to examine.';
+  archiveTheorySaved=clues.some(c=>c.clue_key==='day1_archive_theory_qa-D');
+  const jl=$('sharedJournalList');jl.innerHTML='';
+  if(!clues.length)jl.innerHTML='<div class="hint">Nothing shared yet. Shared discoveries appear here.</div>';
+  clues.forEach(c=>{
+    const el=document.createElement('div');el.className='entry';
+    el.innerHTML='<div class="glyph">🔎</div><div><strong>'+escapeHtml(c.author_character_name)+' · '+escapeHtml(c.author_class)+'</strong><p>'+escapeHtml(c.clue_text)+'</p></div>';
+    jl.appendChild(el);
+  });
+  if(renderArchiveAccess()){
+    $('partyMeetingNames').textContent='You recognize your fellow travelers: '+seats.filter(x=>x.seat!==activeTestSeat).map(x=>x.character_name+' ('+x.character_class+')').join(', ')+'.';
     await renderArchive();
   }
 }
-
 function hasResolvedOpening(){
   if(!state.choice) return false;
   const c=activeConfig()[state.choice];
@@ -699,7 +643,7 @@ async function renderArchive(){
   if(chapterData && chapterData.archive_solved && chapterData.archive_solved.text){
     $('archiveSolvedText').textContent=chapterData.archive_solved.text;
   }
-  const {data,error}=await sb.rpc('get_archive_state');
+  const {data,error}=await sb.rpc('qa_get_archive',{p_party_id:FOUR_SEAT_TEST_PARTY_ID,p_seat:activeTestSeat});
   if(error||!data){ const m=$('archiveMsg'); if(m) m.textContent='Could not load the archive room. Please try again.'; return; }
   archiveRoom=data;
   renderArchiveStations();
@@ -971,7 +915,7 @@ function renderBellSeq(){
 async function commitStation(value){
   const msg=$('archiveMsg'); if(msg) msg.textContent='Working the mechanism…';
   try{
-    const {data,error}=await sb.rpc('set_station',{p_value:value});
+    const {data,error}=await sb.rpc('qa_set_station',{p_party_id:FOUR_SEAT_TEST_PARTY_ID,p_seat:activeTestSeat,p_value:value});
     if(error||!data){ if(msg) msg.textContent='Could not reach the cabinet. Please try again.'; return; }
     if(msg) msg.textContent=data.feedback||'';
     bellSeq=[];
