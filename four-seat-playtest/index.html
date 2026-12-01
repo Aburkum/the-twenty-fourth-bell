@@ -282,10 +282,10 @@ $('signOutFromChoose').addEventListener('click',signOut);
 // ---------- Party + seat ----------
 // A dedicated party is mandatory. Never silently open whichever party is first.
 // Security/isolation is enforced by Supabase RLS, not the party name.
-const FOUR_SEAT_TEST_PARTY='Bellwether Four Seat Playtest 2026';
+const FOUR_SEAT_TEST_PARTY_ID='f42a7a62-6949-4ee9-9d03-4fc243b0053d';
 async function bootAfterSignIn(){
   const {data:partyRows,error:partyErr}=await sb.from('parties')
-    .select('id,name').eq('name',FOUR_SEAT_TEST_PARTY).limit(2);
+    .select('id,name').eq('id',FOUR_SEAT_TEST_PARTY_ID).limit(1);
   if(partyErr||!partyRows||partyRows.length!==1){
     party=null;mySeat=null;
     $('authMessage').textContent=partyErr
