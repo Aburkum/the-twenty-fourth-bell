@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101a29">
+<title>The Twenty-Fourth Bell — Four-Seat Playtest</title>
+<style>
+:root{--ink:#eae8df;--muted:#afb5c0;--dark:#101a29;--navy:#17263a;--panel:#1c2c40;--panel2:#24364a;--gold:#e4bd77;--gold2:#f4dfab;--line:rgba(234,232,223,.15);--blue:#8cc7df;--green:#b6ddbe;--red:#f0ada8}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#0c111a}body{background:radial-gradient(circle at 20% 0%,#2d4355 0%,transparent 34%),#0c111a}button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #a6dfff;outline-offset:3px} .shell{max-width:440px;min-height:100dvh;margin:0 auto;background:var(--dark);box-shadow:0 0 85px rgba(0,0,0,.65);position:relative;padding-bottom:93px}
+.top{background:linear-gradient(140deg,#233a4f,#131e2e);border-bottom:1px solid var(--line);padding:20px 21px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px}.kicker{font-size:9px;letter-spacing:2.4px;font-weight:800;color:var(--gold);text-transform:uppercase}.brand{font-family:Georgia,serif;font-size:23px;line-height:1.2;margin-top:4px;letter-spacing:-.4px}.player{border:1px solid #63737a;background:#2c4153;border-radius:100%;height:43px;width:43px;color:var(--gold2);font-size:13px;font-weight:800;flex-shrink:0}.content{padding:22px 20px 28px}.screen{display:none}.screen.active{display:block}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}.heading{font-family:Georgia,serif;font-size:31px;line-height:1.11;margin:8px 0 10px}.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 18px}.hero{height:185px;border:1px solid #52617a55;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(to bottom,#11283e 0%,#294b64 47%,#56627a 74%,#1d2634 100%);margin-bottom:19px;isolation:isolate}.hero:before{content:'✦   ·   ✧       ✦     ·    ✧';position:absolute;top:19px;left:20px;right:0;font-size:13px;color:#c4d8ea;opacity:.6;letter-spacing:17px}.moon{position:absolute;width:46px;height:46px;background:#f1efd8;border-radius:50%;top:23px;right:37px;box-shadow:0 0 30px #f1efd866}.hill{position:absolute;left:-30%;width:160%;height:80px;bottom:-40px;border-radius:50% 50% 0 0;background:#e5ebef;opacity:.8}.village{position:absolute;bottom:32px;width:100%;display:flex;justify-content:space-around;align-items:end;filter:drop-shadow(0 7px 1px #16202c)}.house{position:relative;background:#1c2733;height:42px;width:47px;border:1px solid #42515f}.house:before{content:'';position:absolute;border-left:27px solid transparent;border-right:27px solid transparent;border-bottom:24px solid #293847;left:-4px;top:-23px}.house:after{content:'';width:9px;height:13px;background:#e5b879;box-shadow:19px 0 #e5b879;position:absolute;top:12px;left:8px}.tower{background:#14202c;width:55px;height:100px;position:relative;border:2px solid #415467}.tower:before{content:'';position:absolute;top:-27px;left:-8px;border-bottom:27px solid #152b3b;border-left:33px solid transparent;border-right:33px solid transparent}.tower:after{content:'';position:absolute;top:13px;left:13px;width:24px;height:27px;border-radius:12px 12px 2px 2px;background:#46586a;box-shadow:0 38px 0 -5px #e5b879}.hero-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#0f192bd9);padding:24px 14px 9px;text-align:center;font-family:Georgia,serif;letter-spacing:2px;font-size:11px;text-transform:uppercase;color:var(--gold2)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:16px;margin:15px 0}.card-title{font-weight:750;letter-spacing:.1px;font-size:14px;margin:0 0 10px}.hint{font-size:12px;color:var(--muted);line-height:1.5}.calendar{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.door{aspect-ratio:.8;border-radius:11px;border:1px solid #536277;background:linear-gradient(130deg,#20364d,#192839);position:relative;color:#aeb9c5;padding:5px;box-shadow:inset 0 0 0 3px #ffffff05}.door:after{content:'•';position:absolute;right:7px;top:46%;font-size:12px;color:#e4bd7788}.door span{font-family:Georgia,serif;font-size:21px}.door.open{background:linear-gradient(155deg,#a67e47,#efd194);color:#192633;border-color:#e8ce97;box-shadow:0 0 16px #e4bd7735}.door.open:after{color:#6e4822}.door:disabled{cursor:not-allowed}.door small{display:block;font-size:8px;letter-spacing:1px;margin-top:2px;text-transform:uppercase}.primary{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;border:1px solid #f1d6a0;background:linear-gradient(180deg,#e5c98b,#d7aa63);color:#1d2933;border-radius:12px;min-height:46px;padding:11px 15px;font-weight:800;transition:filter .15s}.primary:hover{filter:brightness(1.08)}.primary:disabled{opacity:.6;cursor:not-allowed}.secondary{background:transparent;border:1px solid #6b7d8f;color:#e6e7e7;border-radius:12px;min-height:43px;padding:11px 12px;font-weight:650;width:100%}.story-copy{font-family:Georgia,serif;line-height:1.75;font-size:16px;color:#f1eade}.story-copy p{margin:0 0 15px}.story-copy em{color:var(--gold2)}.choices{display:grid;gap:9px}.choice{display:block;text-align:left;width:100%;padding:13px 14px;background:#23364c;border:1px solid #53657b;border-radius:12px;color:var(--ink)}.choice:hover{border-color:var(--gold)}.choice strong{display:block;font-size:14px;line-height:1.3}.choice small{display:block;color:#b9c7d2;margin-top:4px;line-height:1.45;font-size:12px}.choice.selected{background:#364960;border-color:var(--gold);box-shadow:inset 3px 0 var(--gold)}.pill{font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:750;color:#e9d69e;padding:5px 8px;border-radius:30px;background:#4b452e;border:1px solid #9b8256}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.divider{border:none;border-top:1px solid var(--line);margin:16px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{text-align:center;padding:11px 4px;border-radius:9px;background:#122335;border:1px solid #4b6176}.stat .key{color:#d3b579;letter-spacing:1.3px;font-size:10px;font-weight:800}.stat .num{font-family:Georgia,serif;font-size:24px;margin:4px 0 2px}.stat .base{font-size:11px;color:#9caec1}.kv{display:flex;justify-content:space-between;border-bottom:1px solid #ffffff18;padding:8px 0;font-size:13px}.kv:last-child{border:0}.kv span:last-child{font-weight:800;color:var(--gold2)}.quest{padding:12px;border-radius:10px;background:#13253a;line-height:1.5;font-size:13px}.section-title{font-size:17px;font-family:Georgia,serif;margin:18px 0 9px;color:var(--gold2)}.entry{display:flex;align-items:start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.entry .glyph{height:33px;width:33px;display:grid;place-items:center;background:#35475c;border-radius:9px;flex:0 0 33px}.entry strong{font-size:13px}.entry p{font-size:12px;color:var(--muted);line-height:1.55;margin:4px 0}.slots{display:grid;gap:10px}.slot{display:flex;align-items:center;gap:12px;background:#213249;border:1px solid var(--line);padding:12px;border-radius:11px}.avatar{height:37px;width:37px;border-radius:50%;display:grid;place-items:center;background:#556980;color:#f7e1aa;font-family:Georgia,serif;font-weight:800}.slot small{color:var(--muted);display:block;margin-top:3px}.info{padding:11px 12px;background:#2e4050;border-left:3px solid var(--gold);font-size:12px;line-height:1.5;border-radius:5px;color:#d5dee6}.roll-stage{text-align:center;padding:10px 0 3px}.die-wrap{perspective:600px;height:144px;display:grid;place-items:center}.die{height:130px;width:130px;filter:drop-shadow(0 10px 11px #0006)}.die svg{height:100%;width:100%;display:block}.die.rolling{animation:tumble 1.55s cubic-bezier(.19,.77,.26,.99)}@keyframes tumble{0%{transform:rotate(-10deg) scale(.8)}18%{transform:rotate(110deg) scale(1.06)}43%{transform:rotate(300deg) scale(.93)}75%{transform:rotate(570deg) scale(1.05)}100%{transform:rotate(720deg) scale(1)}}.die-number{font:bold 39px Georgia,serif;fill:#fff3d1;dominant-baseline:middle;text-anchor:middle}.outcome-good{border-left:3px solid #9cd8b1;padding:12px;background:#20453655;border-radius:6px}.outcome-bad{border-left:3px solid #e5a09d;padding:12px;background:#53312d55;border-radius:6px}.outcome-neutral{border-left:3px solid #91b9d2;padding:12px;background:#23465a66;border-radius:6px}.badge{color:#e9d7a4;background:#403b32;padding:5px 7px;border-radius:6px;font-size:10px;font-weight:800}.muted{color:var(--muted)}.hidden{display:none!important}.footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);right:auto;width:100%;max-width:440px;z-index:5;display:flex;justify-content:space-around;align-items:stretch;height:77px;padding:5px 8px max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#111e2df7;backdrop-filter:blur(12px)}.tab{flex:1;color:#8d9bad;border:none;background:none;font-size:11px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px}.tab .ico{font-size:22px}.tab.active{color:var(--gold2)}.outcome-panel{line-height:1.6;font-size:14px}.fineprint{font-size:11px;color:#93a4b2;margin-top:14px;line-height:1.55}.success{color:var(--green)}.fail{color:var(--red)}.subtle-action{font-size:12px;padding:8px 0;color:var(--gold2);border:none;background:transparent;text-decoration:underline;text-underline-offset:3px}@media(min-width:560px){.shell{margin:22px auto;min-height:830px;border:1px solid #4c5f70;border-radius:25px;overflow:hidden}.footer{border-radius:0 0 24px 24px}.hero{height:200px}}@media(prefers-reduced-motion:reduce){.die.rolling{animation:none}}
+
+.soundbar{display:flex;align-items:center;gap:8px;padding:9px 18px 10px;background:#142437;border-bottom:1px solid var(--line);flex-wrap:wrap}.sound-btn{color:var(--ink);background:#293d50;border:1px solid #657687;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:700;min-height:36px;white-space:nowrap}.sound-btn[aria-pressed="true"]{color:#202a35;background:#e4bd77;border-color:#f4dfab}.soundstatus{font-size:10px;color:#adbccc;margin-left:auto;line-height:1.2}.soundbar button:focus-visible{outline:3px solid #a6dfff;outline-offset:2px}@media(max-width:370px){.soundstatus{flex-basis:100%;margin-left:0}}
+.class-pick.taken{opacity:.55;cursor:not-allowed}.class-pick.taken:hover{border-color:#53657b}.class-pick.picked{background:#364960;border-color:var(--gold);box-shadow:inset 3px 0 var(--gold)}.class-tag{font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:800;color:#e9d69e}
+.share-row{display:flex;gap:9px;margin-top:12px}.share-row .secondary{flex:1}
+</style>
+</head>
+<body>
+<div class="shell"><div role="status" style="padding:10px 15px;background:#493b28;color:#ffedb9;text-align:center;font-size:12px;font-weight:700;letter-spacing:.07em">FOUR-SEAT PLAYTEST · SEPARATE TEST PARTY · NOT THE FAMILY CAMPAIGN</div>
+<header class="top"><div><div class="kicker">An advent adventure</div><div class="brand">The Twenty-Fourth Bell</div></div><button class="player" id="profileLink" aria-label="Open character dossier">?</button></header>
+<div class="soundbar" aria-label="Audio controls"><button class="sound-btn" id="fxToggle" aria-pressed="true" type="button">🔊 Effects on</button><button class="sound-btn" id="musicToggle" aria-pressed="true" type="button">♫ Music on</button><span class="soundstatus" id="audioStatus" role="status" aria-live="polite">Day 1 · The Favor · starts when you open Day 1</span><audio id="ambientTrack" preload="none" loop src="../audio/day01_theme.mp3"></audio></div>
+<main class="content">
+<section id="auth" class="screen"><div class="eyebrow">The Twenty-Fourth Bell</div><h1 class="heading">Sign in to play</h1><p class="sub">This is a separate four-player test of the real game. Sign in with one of the four playtest email accounts. Your family campaign will not be accessed.</p><div class="card"><label for="authEmail" style="display:block;font-size:13px;font-weight:700;margin-bottom:8px">Your email</label><input id="authEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" style="width:100%;padding:12px;border-radius:10px;border:1px solid #657687;background:#122335;color:#eae8df;font-size:15px"><button class="primary" id="sendMagicLink" style="margin-top:12px">Send magic link →</button><p class="hint" id="authMessage" style="margin-top:12px" aria-live="polite"></p></div><p class="fineprint">Only authorized playtest accounts can enter. This page refuses to load the family party.</p></section>
+<section id="choose" class="screen"><div class="eyebrow">Choose your adventurer</div><h1 class="heading">Who are you?</h1><p class="sub">Four seats, six classes. Pick one. Every class has a finished Day 1 story.</p><div class="choices" id="classList"></div><p class="hint" id="chooseMessage" style="margin-top:12px" aria-live="polite"></p><div class="card"><div class="card-title">Your character name</div><input id="charName" type="text" autocomplete="off" maxlength="30" placeholder="e.g. Paco" style="width:100%;padding:12px;border-radius:10px;border:1px solid #657687;background:#122335;color:#eae8df;font-size:15px"><p class="hint" style="margin-top:8px">This is the name the party will see. Pick the class first, then type a name and confirm.</p><button class="primary" id="claimSeat" style="margin-top:12px" disabled>Claim this seat →</button></div><button class="secondary" id="signOutFromChoose" style="margin-top:12px">Sign out</button></section>
+<section id="calendar" class="screen active"><div class="eyebrow">Bellwether · December</div><h1 class="heading">Twenty-four doors.<br>One missing bell.</h1><p class="sub">A little mystery each day. A different perspective for every adventurer.</p><div class="hero" role="img" aria-label="Stylized snowy village at night with a clock tower"><span class="moon"></span><span class="hill"></span><div class="village"><div class="house"></div><div class="tower"></div><div class="house"></div><div class="house"></div></div><div class="hero-label">Every secret has its hour</div></div><div class="row" style="margin:0 0 12px"><strong style="font-family:Georgia,serif;font-size:19px">Your advent calendar</strong><span class="pill">1 of 24</span></div><div class="calendar" id="doors" aria-label="24 day advent calendar"></div><p class="fineprint">Your adventure begins on December 1. New chapters open as the story continues through the twenty-four hours of Bellwether.</p><button class="primary" style="margin-top:16px" id="startStory">Open Day 1 · The Favor →</button></section>
+<section id="story" class="screen"><div class="row"><div class="eyebrow" id="storyEyebrow">December 1 · Paco's story</div><span class="pill">Day 1</span></div><h1 class="heading">The Favor</h1><div class="hero" role="img" aria-label="Bellwether snowy rooftops under the bell tower"><span class="moon"></span><span class="hill"></span><div class="village"><div class="house"></div><div class="tower"></div><div class="house"></div><div class="house"></div></div><div class="hero-label">A town without a bell</div></div><div id="placeholderStory" class="hidden"><div class="card"><div class="card-title">Day 1 · Placeholder</div><p class="hint">This class does not have a finished Day 1 story yet. This is a temporary placeholder so you can try the shared journal.</p><p class="story-copy" style="font-size:15px">You arrive in Bellwether as the light fades. The stone bell tower stands empty, yet every villager you ask insists they heard the bell ring this morning.</p><button class="secondary" id="placeholderObserve">Look closer at the tower</button><div id="placeholderResult" class="hidden" style="margin-top:12px"><div class="outcome-neutral"><strong>You notice something.</strong><p>The bell tower is empty, but the villagers clearly remember hearing it ring. Something does not add up.</p><p><strong>Discovery:</strong> The bell tower is empty, though villagers recall hearing it ring this morning.</p></div><div class="share-row"><button class="secondary" id="placeholderShare">Share discovery with party →</button></div><p class="hint" id="placeholderShareMsg" style="margin-top:8px"></p></div></div></div>
+<div id="intro" class="story-copy"></div><div id="decision"><div class="section-title">What do you do?</div><div class="choices" id="choiceList"></div><div class="hint" style="margin-top:11px">Choices permanently change your record. The full game supports alternate routes in later chapters.</div></div><div id="check" class="hidden"><div class="card"><div class="row"><strong id="checkName">Deception check</strong><span class="pill" id="checkDC">DC 13</span></div><p class="hint" id="checkStakes"></p><div class="roll-stage"><div class="die-wrap"><div class="die" id="die"><svg viewBox="0 0 140 150" role="img" aria-label="Animated twenty-sided die"><path d="M70 5 L131 45 L112 121 L70 145 L28 121 L9 45 Z" fill="#143a55" stroke="#e4bd77" stroke-width="3"/><path d="M70 5 L70 38 L9 45 M70 38 L131 45 M70 38 L28 121 L70 145 L112 121 Z M70 38 L112 121 M9 45 L28 121 M131 45 L112 121" fill="none" stroke="#d2ae6c" stroke-width="2"/><path d="M70 38 L28 121 L112 121 Z" fill="#265a73" stroke="#f0cd8d" stroke-width="2"/><text id="dieValue" x="70" y="91" class="die-number">20</text></svg></div></div><div class="row" style="max-width:230px;margin:4px auto 12px"><span>Modifier <b id="checkMod">+6</b></span><span>Target <b id="checkTarget">13</b></span></div><div id="rollMessage" class="hint" aria-live="polite">When you're ready, tap the button to roll.</div></div><button id="rollButton" class="primary">🎲 Roll the d20</button></div></div><div id="resolution" class="hidden"><div id="resolutionBody" class="outcome-panel"></div><div class="card"><strong>📖 Journal updated</strong><p class="hint">Your new information is now in your private journal. Open it below.</p><button class="secondary" id="toJournal">View my journal →</button></div></div><div id="closing" class="hidden"></div></section>
+<section id="journal" class="screen"><div class="eyebrow" id="journalEyebrow">Paco · Private discoveries</div><h1 class="heading">Your journal</h1><p class="sub" id="journalSub">Only Paco can see these entries until he chooses to share them.</p><div class="card" id="pacoQuestCard"><div class="card-title">Personal quest · The debt</div><div class="quest">Marta Wick sheltered Paco from the watch two years ago. She has called in the favor he promised her. <strong>Find Marta and learn why she needs help.</strong></div><div class="section-title">The secret you carry</div><div class="quest">You once betrayed your companion Renn by revealing their hiding place to the watch. You don't know what happened to Renn afterward. The party does not know this.</div></div><div class="section-title">Discoveries</div><div class="entry"><div class="glyph">✉</div><div><strong>Marta's letter</strong><p>“The time has come. Come before the first winter bell.”</p></div></div><div class="entry"><div class="glyph">🕯</div><div><strong>The blue-flame signal</strong><p>Marta is warning you it is unsafe to approach her shop openly.</p></div></div><div id="journalResult"></div><div class="info">Sharing is deliberate. In the eventual multiplayer app, a private discovery won't automatically appear in your family's shared journal.</div></section>
+<section id="party" class="screen">
+<div class="eyebrow">Day 1 · The first hour</div>
+<h1 class="heading">Inside Marta's Workshop</h1>
+<div id="archiveGate" class="card">
+  <strong>First, finish your investigation.</strong>
+  <p class="hint">Return to your opening story, choose what to do, and resolve any required roll. Then Marta's workshop will open to you.</p>
+  <button class="secondary" id="archiveReturnToStory">Return to my investigation →</button>
+</div>
+<div id="workshopExperience" class="hidden">
+  <div id="partyGathering" class="story-copy">
+    <p>Marta Wick's door swings open. The workshop smells of beeswax, warm oil, and evergreen. Above the counter, unlit lanterns hang from the beams.</p>
+    <p>Other travelers have come in answer to the empty bell tower. Marta wipes her hands on her apron and studies the faces before her.</p>
+    <p>“I don't suppose any of you came here for a lantern,” she says. “Good. Then perhaps you can help one another.”</p>
+    <p id="partyMeetingNames"></p>
+    <p>She draws back a cloth, revealing a brass cabinet fitted with four curious mechanisms.</p>
+    <p>“It won't open for one person. Every part depends on another. Look carefully, and tell the others what you discover.”</p>
+  </div>
+  <div class="card" id="archiveCard">
+    <div class="card-title" style="font-family:Georgia,serif;font-size:21px">The Four-Lock Cabinet</div>
+    <p class="hint" id="archiveIntro"></p>
+    <p class="story-copy" style="font-size:15px">Each adventurer has a different part of the cabinet to examine. Work your own mechanism, compare notes, and discover what unlocks the others.</p>
+    <div id="archiveSolved" class="hidden">
+      <div class="outcome-good"><strong>✓ The cabinet opens.</strong><p id="archiveSolvedText"></p></div>
+    </div>
+    <div id="archiveRoom">
+      <div class="section-title" id="archiveOwnTitle">Your mechanism</div>
+      <div id="archiveOwn"></div>
+      <p class="hint" id="archiveMsg" aria-live="polite" style="margin-top:10px"></p>
+      <p class="hint" id="archiveHint"></p>
+    </div>
+    <div id="archiveContinue" class="hidden" style="margin-top:18px">
+      <div class="outcome-neutral"><strong id="archiveProgressTitle">Your contribution</strong><p id="archiveProgressText"></p></div>
+      <button class="primary" id="archiveContinueBtn" style="margin-top:14px">Finish this hour →</button>
+      <p class="hint">The cabinet can remain unfinished. Your companions will continue working when they return.</p>
+    </div>
+  </div>
+  <details class="card" id="companionsPanel">
+    <summary style="cursor:pointer;font-weight:700">Your companions and their mechanisms</summary>
+    <p class="hint">See which parts of the cabinet have changed. Your companions' work may alter what you can do.</p>
+    <div class="slots" id="partySlots"></div>
+    <div id="archiveStations"></div>
+  </details>
+  <details class="card" id="partyNotesPanel">
+    <summary style="cursor:pointer;font-weight:700">Notes shared by your companions</summary>
+    <p class="hint">Only discoveries deliberately shared by a player appear here.</p>
+    <div id="sharedJournalList"><p class="hint">No notes shared yet.</p></div>
+  </details>
+  <button class="secondary" id="archiveBackButton">Review my earlier investigation</button>
+</div>
+</section>
+<section id="profile" class="screen"><div class="eyebrow">Character dossier</div><h1 class="heading">Paco, the Shadow</h1><p class="sub">Level 1 Halfling Rogue · Trickster focus · Criminal background</p><div id="profilePlaceholder" class="card hidden"><p class="hint">This class does not have a finished dossier yet. Stats, skills, and character choices are still being written.</p></div><div class="card" id="profileHpCard"><div class="row"><div><strong>HP 9</strong><div class="hint">Hit Points</div></div><div><strong>AC 14</strong><div class="hint">Armor Class</div></div><div><strong>+5</strong><div class="hint">Initiative</div></div><div><strong>30 ft.</strong><div class="hint">Speed</div></div></div></div><div class="stats" id="profileStats"><div class="stat"><div class="key">STR</div><div class="num">−1</div><div class="base">8</div></div><div class="stat"><div class="key">DEX</div><div class="num">+3</div><div class="base">16</div></div><div class="stat"><div class="key">CON</div><div class="num">+1</div><div class="base">13</div></div><div class="stat"><div class="key">INT</div><div class="num">+0</div><div class="base">11</div></div><div class="stat"><div class="key">WIS</div><div class="num">+1</div><div class="base">12</div></div><div class="stat"><div class="key">CHA</div><div class="num">+2</div><div class="base">15</div></div></div><div class="section-title" id="profileSkillsTitle">Favored skills</div><div class="card" id="profileSkillsCard"><div class="kv"><span>Deception · Expertise</span><span>+6</span></div><div class="kv"><span>Persuasion · Expertise</span><span>+6</span></div><div class="kv"><span>Stealth</span><span>+5</span></div><div class="kv"><span>Sleight of Hand</span><span>+5</span></div><div class="kv"><span>Insight</span><span>+3</span></div><div class="kv"><span>Investigation</span><span>+2</span></div><div class="kv"><span>Perception</span><span>+1</span></div></div><div class="section-title" id="profileChoicesTitle">Character choices</div><div class="card" id="profileChoicesCard"><div class="kv"><span>Motivation</span><span>Debt to Marta</span></div><div class="kv"><span>Secret</span><span>Betrayed Renn</span></div><div class="kv"><span>Specialty</span><span>Trickster</span></div></div><p class="fineprint">Your decisions and discoveries are saved automatically.</p></section>
+</main>
+<nav class="footer" aria-label="Primary navigation"><button class="tab active" data-tab="calendar"><span class="ico">▦</span>Calendar</button><button class="tab" data-tab="story"><span class="ico">✧</span>Story</button><button class="tab" data-tab="journal"><span class="ico">▤</span>Journal</button><button class="tab" data-tab="party"><span class="ico">♧</span>Party</button></nav>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+'use strict';
+// ---------- Supabase (v0.3) ----------
+var SUPABASE_URL='https://yfnwwdjxzxlvbtmynrrh.supabase.co';
+var SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlmbnd3ZGp4enhsdmJ0bXlucnJoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ3NjM3MDIsImV4cCI6MjExMDMzOTcwMn0.MVlo1uieB9M3QReE6aCmWSJCZUW5vMufChC0WzAyyuc';
+var sb=null;
+try{ if(window.supabase && window.supabase.createClient){ sb=window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } }catch(_e){ sb=null; }
+
+// ---------- Audio (v0.2, unchanged) ----------
+const KEY='twenty-fourth-bell-four-seat-playtest-v1';
+const AUDIO_KEY='twenty-fourth-bell-playtest-audio-v1';
+let soundEnabled=true, musicEnabled=true, musicPlaying=false, musicError='', musicPausedByHide=false;
+try{const ap=JSON.parse(localStorage.getItem(AUDIO_KEY)||'null');if(ap){if(typeof ap.effects==='boolean')soundEnabled=ap.effects;if(typeof ap.music==='boolean')musicEnabled=ap.music}}catch(_e){}
+const effectFiles={dice:'../audio/dice_roll.mp3',door:'../audio/door_open.mp3',success:'../audio/roll_success.mp3',complication:'../audio/roll_complication.mp3'};
+const soundEffects={};
+for(const [key,path] of Object.entries(effectFiles)){const a=new Audio(path);a.preload='auto';soundEffects[key]=a}
+const music=document.getElementById('ambientTrack');music.volume=0.33;
+function rememberAudio(){try{localStorage.setItem(AUDIO_KEY,JSON.stringify({effects:soundEnabled,music:musicEnabled}))}catch(_e){}}
+function renderAudioButtons(){const s=document.getElementById('fxToggle'),m=document.getElementById('musicToggle'),st=document.getElementById('audioStatus');s.textContent=soundEnabled?'🔊 Effects on':'🔇 Effects off';s.setAttribute('aria-pressed',String(soundEnabled));m.textContent=musicEnabled?'♫ Music on':'♫ Music off';m.setAttribute('aria-pressed',String(musicEnabled));if(musicError)st.textContent=musicError;else if(!musicEnabled)st.textContent='Music off';else if(musicPlaying)st.textContent='Day 1 · The Favor';else st.textContent='Day 1 · The Favor · starts when you open Day 1'}
+function playEffect(which){if(!soundEnabled)return;const a=soundEffects[which];if(!a)return;try{a.pause();a.currentTime=0;a.volume=which==='dice'?.85:.65;const promise=a.play();if(promise&&promise.catch)promise.catch(()=>{})}catch(_e){}}
+function startMusic(){if(!musicEnabled||musicPlaying)return;const promise=music.play();if(promise&&promise.then)promise.then(()=>{musicError='';musicPlaying=true;renderAudioButtons()}).catch(()=>{musicError='Music unavailable or blocked';musicPlaying=false;renderAudioButtons()})}
+document.addEventListener('pointerdown',()=>{if(musicPausedByHide){musicPausedByHide=false;startMusic()}});
+document.getElementById('fxToggle').addEventListener('click',()=>{soundEnabled=!soundEnabled;rememberAudio();renderAudioButtons();if(soundEnabled)playEffect('door')});
+document.getElementById('musicToggle').addEventListener('click',()=>{musicEnabled=!musicEnabled;musicError='';rememberAudio();if(!musicEnabled){music.pause();musicPlaying=false;renderAudioButtons();return}startMusic();renderAudioButtons()});
+music.addEventListener('error',()=>{musicError='Music file could not load';musicPlaying=false;renderAudioButtons()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&musicPlaying){music.pause();musicPlaying=false;musicPausedByHide=true;renderAudioButtons()}});
+renderAudioButtons();
+
+// ---------- Game config (v0.2, unchanged) ----------
+const config={
+bluff:{name:'Deception',mod:6,dc:13,kind:'check',stakes:'Success: the watchman accepts your invented identity and reveals why he is here. Failure: he remains suspicious, but you can still pursue Marta.',success:'You smile and introduce yourself as a traveling candle supplier. The watchman lowers his guard. “The lamplighter has been missing since yesterday. Tell me if you see her.” He lets you pass. You know Marta is missing before setting foot inside.',failure:'“A candle supplier?” The watchman glances at your travel-stained boots. “Convenient story.” He does not arrest you, but follows at a distance as you approach the shop. You can still investigate, but you have gained his attention.',clue:'The watch is searching for Marta Wick.',flag:'Watch suspicion: Low or elevated, depending on the roll.'},
+alley:{name:'Stealth',mod:5,dc:12,kind:'check',stakes:'Success: reach the service entrance unseen. Failure: someone notices movement in the alley, adding pressure to the investigation.',success:'You disappear into the alley while the watchman questions a passerby. At the rear door you find a fresh scratch around the lock and a trace of blue candle wax. Someone forced their way inside.',failure:'A loose barrel lid clatters under your boot. The watchman calls out, but you duck behind a snow-packed cart and reach the rear entrance. Someone has heard you, and the door bears fresh tool marks.',clue:'The rear door has signs of forced entry and blue wax.',flag:'Rear approach: Discovered.'},
+observe:{name:'Perception',mod:1,dc:11,kind:'check',stakes:'Success: spot a pattern in the watchman’s behavior. Failure: pick up an incomplete clue while losing time.',success:'From the bakery awning, you notice the watchman is watching the upstairs window, not the entrance. Every time the blue candle flickers, he touches something beneath his coat. He may know what the signal means.',failure:'You linger by the market, watching the watchman. You notice him frequently glance upstairs, but your view is blocked as the baker moves his delivery cart. You lose time, and the man begins his patrol.',clue:'The watchman appears interested in Marta’s upstairs window.',flag:'Observation: Started.'},
+honest:{name:'',mod:0,dc:10,kind:'no_roll',stakes:'',success:'“Paco,” you answer. “I’m a friend of Marta Wick.” The watchman’s shoulders stiffen. “Then we need to talk. She has been missing since yesterday.” His eyes narrow. “And you are the first person to come looking for her.” Consequence: The watch knows your identity, but you have learned Marta is missing without needing to roll.',failure:'',clue:'Marta Wick has been missing since yesterday.',flag:''}};
+const HONEST_CLUE='Marta Wick has been missing since yesterday.';
+const CLASSES=[
+ {key:'Rogue',name:'Paco · Rogue',desc:'Halfling trickster. The real Day 1 story. Deception, stealth, and a debt to Marta.'},
+ {key:'Wizard',name:'Wizard',desc:'A scholar of the old bell-magic. Arcana, investigation, and a letter that keeps rewriting itself.'},
+ {key:'Fighter',name:'Fighter',desc:'A steady blade for the road. Athletics, insight, and a gate that must be held or challenged.'},
+ {key:'Cleric',name:'Cleric',desc:'A keeper of small shrines. Religion, insight, and an empty chair that remembers a stranger.'},
+ {key:'Ranger',name:'Ranger',desc:'A tracker of the winter woods. Survival, perception, and a road the town has forgotten.'},
+ {key:'Bard',name:'Bard',desc:'A singer of half-remembered songs. Performance, persuasion, and a verse the town suppressed.'}];
+const PLACEHOLDER_CLUE='The bell tower is empty, though villagers recall hearing it ring this morning.';
+
+// ---------- Backend-served chapters (v0.4) ----------
+// Day 1 content comes from the server (get_chapter RPC), not from hardcoded
+// text. The hardcoded `config` above is the fallback for Rogue if the fetch
+// fails. chapterData holds the fetched manifest for the player's class;
+// chapterConfig is the choice lookup built from it, keyed by short choice
+// key ('bluff', 'alley', 'honest', 'observe').
+let chapterData=null, chapterConfig=null;
+function shortKey(id){
+  const parts=String(id||'').split('_');
+  return parts.length?parts[parts.length-1]:id;
+}
+function buildChapterConfig(content){
+  const cfg={};
+  (content.choices||[]).forEach(ch=>{
+    const key=shortKey(ch.id);
+    cfg[key]={
+      name: ch.skill||'',
+      mod: ch.modifier||0,
+      dc: ch.dc||10,
+      kind: ch.kind||'check',
+      stakes: ch.stakes||'',
+      success: ch.success_text||'',
+      failure: ch.complication_text||'',
+      clue: ch.clue?ch.clue.text:'',
+      flag: ''
+    };
+  });
+  return cfg;
+}
+// Shared-journal clue key for a choice. Rogue keeps the short key
+// ('day1_bluff') so Paco's already-shared clues still match. Other classes
+// get a class-qualified key ('day1_wizard_arcana') so two classes that share
+// a short key (e.g. 'child' in Ranger and Bard) never collide.
+function clueKeyFor(key){
+  if(isRogue()) return 'day1_'+key;
+  const cls=(mySeat&&mySeat.character_class)?mySeat.character_class.toLowerCase():'';
+  return 'day1_'+cls+'_'+key;
+}
+async function loadChapter(){
+  if(!sb||!mySeat) return false;
+  try{
+    const {data,error}=await sb.rpc('get_chapter',{p_day:1});
+    if(error||!data||!data.content){ chapterData=null; chapterConfig=null; return false; }
+    chapterData=data;
+    chapterConfig=buildChapterConfig(data.content);
+    return true;
+  }catch(_e){ chapterData=null; chapterConfig=null; return false; }
+}
+function activeConfig(){
+  return chapterConfig||config;
+}
+function honestClueText(){
+  if(chapterConfig&&chapterConfig.honest) return chapterConfig.honest.clue;
+  return HONEST_CLUE;
+}
+
+// ---------- App state (v0.3) ----------
+const $=id=>document.getElementById(id);
+let session=null, party=null, mySeat=null;
+let state={choice:null, roll:null, completedAt:null};
+let pickedClass=null, sharing=false, rolling=false, completing=false;
+
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(_e){}}
+function loadLocal(){try{const loaded=JSON.parse(localStorage.getItem(KEY)||'null');if(loaded&&typeof loaded==='object')state={choice:state.choice,roll:state.roll,completedAt:state.completedAt,...loaded}}catch(_e){}}
+loadLocal();
+
+// Remember a character's deliberate transition from the shared Archive to
+// the ending. Scoped to their account, party and seat; never a puzzle solve.
+function archiveCheckpointKey(){
+  return 'bell-day1-archive-visited-v1:'+(session&&session.user?session.user.id:'anonymous')+':'+(party?party.id:'none')+':'+(mySeat?mySeat.id:'none');
+}
+function hasContinuedFromArchive(){
+  if(state.completedAt) return true;
+  try{return localStorage.getItem(archiveCheckpointKey())==='yes';}catch(_e){return false;}
+}
+function markContinuedFromArchive(){
+  try{localStorage.setItem(archiveCheckpointKey(),'yes');}catch(_e){}
+}
+
+// Header profile button: show the signed-in character's initial, not a fixed "P".
+function renderIdentity(){
+  const btn=$('profileLink');
+  if(!btn) return;
+  if(mySeat && mySeat.character_name){
+    btn.textContent=mySeat.character_name.charAt(0).toUpperCase();
+    btn.setAttribute('aria-label','Open '+mySeat.character_name+' character dossier');
+  } else {
+    btn.textContent='?';
+    btn.setAttribute('aria-label','Open character dossier');
+  }
+}
+
+function show(tab){
+  document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('active',e.id===tab));
+  const footer=document.querySelector('.footer');
+  const inGame=(tab!=='auth'&&tab!=='choose');
+  if(footer) footer.style.display=inGame?'flex':'none';
+  document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('active',e.dataset.tab===tab));
+  window.scrollTo({top:0,behavior:'instant'});
+  if(tab==='story')renderStory();
+  if(tab==='journal')renderJournal();
+  if(tab==='party')renderParty();
+  if(tab==='profile')renderProfile();
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{ if(mySeat) show(b.dataset.tab); }));
+$('profileLink').addEventListener('click',()=>{ if(mySeat) show('profile'); });
+$('startStory').addEventListener('click',()=>{playEffect('door');startMusic();show('story')});
+$('toJournal').addEventListener('click',()=>show('journal'));
+$('archiveReturnToStory').addEventListener('click',()=>show('story'));
+$('archiveBackButton').addEventListener('click',()=>show('story'));
+$('archiveContinueBtn').addEventListener('click',()=>{
+  if(!hasResolvedOpening()) return;
+  markContinuedFromArchive();
+  show('story');
+  setTimeout(()=>{const ending=$('closing');if(ending&&!ending.classList.contains('hidden'))ending.scrollIntoView({behavior:'smooth',block:'start'});},50);
+});
+for(let n=1;n<=24;n++){let b=document.createElement('button');b.className='door'+(n===1?' open':'');b.innerHTML='<span>'+n+'</span><small>'+(n===1?'Open':'Locked')+'</small>';b.disabled=n!==1;b.title=n===1?'Play Day 1':'Day '+n+' (future chapter)';b.setAttribute('aria-label',n===1?'Open Day 1':'Day '+n+' is locked');if(n===1)b.addEventListener('click',()=>{playEffect('door');startMusic();show('story')});$('doors').appendChild(b)}
+
+// ---------- Auth ----------
+async function initAuth(){
+  if(!sb){ $('authMessage').textContent='Could not load the sign-in service. Check your connection and reload the page.'; show('auth'); return; }
+  const {data}=await sb.auth.getSession();
+  session=data&&data.session?data.session:null;
+  sb.auth.onAuthStateChange((_event,s)=>{
+    session=s;
+    if(!s){ show('auth'); return; }
+    if(_event==='SIGNED_IN'){ bootAfterSignIn(); }
+    // TOKEN_REFRESHED / INITIAL_SESSION / USER_UPDATED: session already valid;
+    // do not re-run boot or switch screens. (Fix 2026-11-29: the old handler
+    // re-ran bootAfterSignIn on every session event, and boot ends with
+    // show('calendar'), yanking the player out of their story.)
+  });
+  if(session){ await bootAfterSignIn(); } else { show('auth'); }
+}
+$('sendMagicLink').addEventListener('click',async ()=>{
+  const email=($('authEmail').value||'').trim();
+  const msg=$('authMessage');
+  if(!email||email.indexOf('@')<0){ msg.textContent='Enter a valid email address.'; return; }
+  msg.textContent='Sending your magic link…';
+  $('sendMagicLink').disabled=true;
+  const {error}=await sb.auth.signInWithOtp({email:email, options:{emailRedirectTo:'https://aburkum.github.io/the-twenty-fourth-bell/four-seat-playtest/'}});
+  $('sendMagicLink').disabled=false;
+  if(error){ msg.textContent='Could not send the link: '+(error.message||'unknown error'); return; }
+  msg.textContent='Check your email for the magic link. Tap it on this device to sign in.';
+});
+async function signOut(){
+  if(sb){ try{ await sb.auth.signOut(); }catch(_e){} }
+  session=null; mySeat=null; party=null; state={choice:null,roll:null,completedAt:null}; pickedClass=null;
+  show('auth');
+}
+$('signOutFromChoose').addEventListener('click',signOut);
+
+// ---------- Party + seat ----------
+// A dedicated party is mandatory. Never silently open whichever party is first.
+// Security/isolation is enforced by Supabase RLS, not the party name.
+const FOUR_SEAT_TEST_PARTY='Bellwether Four Seat Playtest 2026';
+async function bootAfterSignIn(){
+  const {data:partyRows,error:partyErr}=await sb.from('parties')
+    .select('id,name').eq('name',FOUR_SEAT_TEST_PARTY).limit(2);
+  if(partyErr||!partyRows||partyRows.length!==1){
+    party=null;mySeat=null;
+    $('authMessage').textContent=partyErr
+      ?'Could not load the playtest party: '+partyErr.message
+      :'The separate playtest party is not provisioned or is not accessible to this account. No family party was loaded.';
+    show('auth');return;
+  }
+  party=partyRows[0];
+  const {data:seatRows}=await sb.from('players').select('*').eq('party_id',party.id).eq('user_id',session.user.id).limit(1);
+  mySeat=(seatRows&&seatRows.length)?seatRows[0]:null;
+  renderIdentity();
+  if(!mySeat){ await renderChoose(); show('choose'); return; }
+  await loadServerState();
+  await loadChapter();
+  show('calendar');
+}
+async function renderChoose(){
+  const {data:takenRows}=await sb.from('players').select('character_class,character_name').eq('party_id',party.id);
+  const taken={};
+  (takenRows||[]).forEach(r=>{ taken[r.character_class]=r.character_name; });
+  const list=$('classList'); list.innerHTML='';
+  pickedClass=null; $('claimSeat').disabled=true; $('charName').value='';
+  CLASSES.forEach(c=>{
+    const b=document.createElement('button');
+    b.type='button';
+    const isTaken=!!taken[c.key];
+    b.className='choice class-pick'+(isTaken?' taken':'');
+    b.innerHTML='<strong>'+c.name+'</strong><small>'+c.desc+'</small>'+(isTaken?'<small class="class-tag">Taken by '+taken[c.key]+'</small>':'');
+    b.disabled=isTaken;
+    b.addEventListener('click',()=>{
+      pickedClass=c.key;
+      document.querySelectorAll('.class-pick').forEach(x=>x.classList.remove('picked'));
+      b.classList.add('picked');
+      $('charName').value = (c.key==='Rogue') ? 'Paco' : '';
+      $('claimSeat').disabled=false;
+      $('chooseMessage').textContent='';
+    });
+    list.appendChild(b);
+  });
+}
+$('claimSeat').addEventListener('click',async ()=>{
+  if(!pickedClass) return;
+  const name=($('charName').value||'').trim();
+  if(!name){ $('chooseMessage').textContent='Type a character name first.'; return; }
+  $('claimSeat').disabled=true;
+  $('chooseMessage').textContent='Claiming your seat…';
+  const {data,error}=await sb.from('players').insert({party_id:party.id,user_id:session.user.id,character_class:pickedClass,character_name:name}).select().single();
+  if(error){
+    $('chooseMessage').textContent='Could not claim that seat: '+(error.message||'someone may have just taken it. Reload to see the latest seats.');
+    $('claimSeat').disabled=false;
+    await renderChoose();
+    return;
+  }
+  mySeat=data;
+  renderIdentity();
+  await loadServerState();
+  await loadChapter();
+  show('calendar');
+});
+
+// ---------- Server state + migration ----------
+async function loadServerState(){
+  const {data:rows}=await sb.from('player_state').select('*').eq('player_id',mySeat.id).eq('day',1).limit(1);
+  if(rows&&rows.length){
+    const r=rows[0];
+    state={choice:r.choice||null, roll:(r.roll===null||r.roll===undefined)?null:r.roll, completedAt:r.completed_at||null};
+    saveLocal();
+    return;
+  }
+  // No server state yet. If this browser already played Day 1 (v0.2 local save), migrate it once.
+  // Only Paco (Rogue) has a real v0.2 local story. Other classes start fresh
+  // as placeholders; never copy Paco's local roll into another character.
+  const localChoice=state.choice, localRoll=state.roll;
+  if(localChoice && isRogue()){
+    const cfg=activeConfig();
+    const clue = localChoice==='honest' ? honestClueText() : (cfg[localChoice]?cfg[localChoice].clue:null);
+    const total = (localChoice!=='honest' && localRoll!==null) ? localRoll + cfg[localChoice].mod : null;
+    const outcome = (localChoice!=='honest' && total!==null) ? (total>=cfg[localChoice].dc?'success':'complication') : null;
+    const {error}=await sb.from('player_state').insert({player_id:mySeat.id,user_id:session.user.id,party_id:party.id,day:1,choice:localChoice,roll:localRoll,roll_total:total,outcome:outcome,clue:clue});
+    if(!error){ saveLocal(); return; }
+    // If the insert failed (e.g. a row was created meanwhile), reload from the server.
+    const {data:rows2}=await sb.from('player_state').select('*').eq('player_id',mySeat.id).eq('day',1).limit(1);
+    if(rows2&&rows2.length){ const r=rows2[0]; state={choice:r.choice||null,roll:(r.roll===null||r.roll===undefined)?null:r.roll,completedAt:r.completed_at||null}; saveLocal(); return; }
+  }
+  state={choice:null,roll:null,completedAt:null};
+  saveLocal();
+}
+// Save a no-roll choice (any class). The clue comes from the manifest config.
+async function saveNoRollChoice(key){
+  const cfg=activeConfig()[key];
+  const clue=cfg?cfg.clue:'';
+  const {error}=await sb.from('player_state').upsert({player_id:mySeat.id,user_id:session.user.id,party_id:party.id,day:1,choice:key,roll:null,roll_total:null,outcome:null,clue:clue},{onConflict:'player_id,day'});
+  if(error){ $('rollMessage').textContent='Could not save your choice. Please try again.'; return false; }
+  state={choice:key,roll:null,completedAt:state.completedAt};
+  saveLocal();
+  return true;
+}
+
+// ---------- Story ----------
+function isRogue(){ return !!(mySeat && mySeat.character_class==='Rogue'); }
+function setChoice(choice){
+  if(state.choice) return;
+  const cfg=activeConfig()[choice];
+  if(cfg && cfg.kind==='no_roll'){ saveNoRollChoice(choice).then(ok=>{ if(ok) renderStory(); }); return; }
+  state.choice=choice; saveLocal(); renderStory();
+}
+function signed(n){return n>=0?'+'+n:String(n)}
+function renderIntroAndChoices(){
+  const intro=$('intro'), list=$('choiceList');
+  if(!intro||!list) return;
+  const content = chapterData && chapterData.content ? chapterData.content : null;
+  if(content && content.opening && content.opening.text){
+    const paras=String(content.opening.text).split(/\n\s*\n/);
+    intro.innerHTML=paras.map(p=>'<p>'+escapeHtml(p.trim())+'</p>').join('');
+  } else {
+    // Fallback: the v0.3 Rogue opening (used if the server fetch failed).
+    intro.innerHTML='<p>The first thing you notice about Bellwether is the silence.</p><p>Above the village square stands a stone tower with a great arched opening. Its bell is missing.</p><p>“What happened to your bell?” you ask a passing merchant.</p><p>“It rang this morning,” he replies, genuinely puzzled.</p><p>You unfold the letter from <em>Marta Wick</em>, the woman who once sheltered you from the watch. <em>Come before the first winter bell.</em></p><p>At Marta’s shuttered lantern shop, a pale blue candle burns upstairs: her old signal that it isn’t safe to approach openly.</p><p>Across the street a watchman in a green coat turns toward you. “You there! Have we met before?”</p>';
+  }
+  const choices = content && content.choices ? content.choices : null;
+  list.innerHTML='';
+  if(choices && choices.length){
+    const letters=['A','B','C','D','E','F'];
+    choices.forEach((ch,i)=>{
+      const key=shortKey(ch.id);
+      const b=document.createElement('button');
+      b.type='button'; b.className='choice'; b.dataset.choice=key;
+      let small=ch.description||'';
+      if(ch.kind==='check' && ch.skill){ small+=' '+ch.skill+' +'+(ch.modifier||0)+', DC '+(ch.dc||10)+'.'; }
+      b.innerHTML='<strong>'+letters[i]+'. '+escapeHtml(ch.label||key)+'</strong><small>'+escapeHtml(small)+'</small>';
+      b.addEventListener('click',()=>setChoice(key));
+      list.appendChild(b);
+    });
+  } else {
+    // Fallback: the v0.3 Rogue choices.
+    const fallback=[
+      {key:'bluff',label:'Bluff past the watchman',desc:'Invent an identity. Deception +6. A check may follow.'},
+      {key:'alley',label:'Slip into the alley',desc:'Approach Marta’s shop unseen. Stealth +5.'},
+      {key:'honest',label:'Tell him your real name',desc:'Take a social risk and learn why he’s here.'},
+      {key:'observe',label:'Retreat and observe',desc:'Study the scene and watch for a clue. Perception +1.'}
+    ];
+    const letters=['A','B','C','D'];
+    fallback.forEach((ch,i)=>{
+      const b=document.createElement('button');
+      b.type='button'; b.className='choice'; b.dataset.choice=ch.key;
+      b.innerHTML='<strong>'+letters[i]+'. '+escapeHtml(ch.label)+'</strong><small>'+escapeHtml(ch.desc)+'</small>';
+      b.addEventListener('click',()=>setChoice(ch.key));
+      list.appendChild(b);
+    });
+  }
+}
+function escapeHtml(s){
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function renderStory(){
+  const intro=$('intro'), decision=$('decision'), check=$('check'), res=$('resolution'), ph=$('placeholderStory');
+  const seb=$('storyEyebrow');
+  if(seb && mySeat) seb.textContent = isRogue() ? "December 1 · Paco's story" : "December 1 · "+mySeat.character_name+"’s story";
+  ph.classList.add('hidden'); intro.classList.remove('hidden');
+  renderIntroAndChoices();
+  decision.classList.toggle('hidden',!!state.choice);check.classList.add('hidden');res.classList.add('hidden');
+  if(!state.choice)return;
+  const c0=activeConfig()[state.choice];
+  if(c0 && c0.kind==='no_roll'){
+    $('resolutionBody').innerHTML='<div class="outcome-neutral"><strong>You choose this path.</strong><p>'+escapeHtml(c0.success)+'</p><p><strong>New clue:</strong> '+escapeHtml(c0.clue)+'</p></div>'+shareButtonHtml(clueKeyFor(state.choice),c0.clue);
+    $('resolution').classList.remove('hidden');wireShareButton();renderClosing();return;
+  }
+  const c=activeConfig()[state.choice];$('checkName').textContent=c.name+' check';$('checkDC').textContent='DC '+c.dc;$('checkMod').textContent=signed(c.mod);$('checkTarget').textContent=String(c.dc);$('checkStakes').textContent=c.stakes;
+  if(state.roll===null){$('check').classList.remove('hidden');$('dieValue').textContent='20';$('rollButton').disabled=false;$('rollButton').textContent='🎲 Roll the d20';$('rollMessage').textContent='Tap to roll. A single result will be saved for this decision.'}
+  else{renderOutcome(c,state.roll)}
+  renderClosing();
+}
+$('rollButton').addEventListener('click',async ()=>{
+  const cc=activeConfig()[state.choice];
+  if(rolling||state.roll!==null||!state.choice||(cc&&cc.kind==='no_roll'))return;
+  rolling=true;playEffect('dice');
+  $('rollButton').disabled=true;$('rollButton').textContent='Rolling…';$('rollMessage').textContent='The die tumbles…';
+  const {data,error}=await sb.rpc('roll_day1_check',{p_choice:state.choice});
+  if(error||!data||!data.length){
+    $('rollMessage').textContent='The roll could not be saved. Please try again.';
+    $('rollButton').disabled=false;$('rollButton').textContent='🎲 Roll the d20';rolling=false;return;
+  }
+  const result=data[0].roll;
+  state.roll=result; saveLocal();
+  const die=$('die');die.classList.remove('rolling');void die.offsetWidth;die.classList.add('rolling');
+  const interval=setInterval(()=>$('dieValue').textContent=String(Math.floor(Math.random()*20)+1),75);
+  setTimeout(()=>{clearInterval(interval);die.classList.remove('rolling');$('dieValue').textContent=String(result);$('rollMessage').textContent='Natural '+result+'!';playEffect(result+activeConfig()[state.choice].mod>=activeConfig()[state.choice].dc?'success':'complication');rolling=false;setTimeout(()=>renderStory(),480)},1550);
+});
+function shareButtonHtml(clueKey,clueText){
+  return '<div class="share-row"><button class="secondary" id="shareClueBtn" data-key="'+clueKey+'" data-text="'+clueText.replace(/"/g,'&quot;')+'">Share discovery with party →</button></div><p class="hint" id="shareMsg" style="margin-top:8px"></p>';
+}
+// If this clue is already in the party journal (e.g. shared before a refresh),
+// show the button as already shared instead of offering to share again.
+async function refreshShareState(btn, clueKey, msgEl){
+  if(!btn||!party) return;
+  const {data:existing}=await sb.from('shared_journal').select('id').eq('party_id',party.id).eq('clue_key',clueKey).limit(1);
+  if(existing&&existing.length){
+    btn.disabled=true; btn.textContent='Shared ✓';
+    if(msgEl) msgEl.textContent='Shared to the party journal.';
+  }
+}
+function wireShareButton(){
+  const b=$('shareClueBtn'); if(!b) return;
+  b.addEventListener('click',async ()=>{
+    if(sharing) return; sharing=true;
+    const msg=$('shareMsg'); msg.textContent='Sharing…';
+    const ok=await shareClue(b.dataset.key,b.dataset.text);
+    msg.textContent = ok ? 'Shared to the party journal.' : 'Could not share. Please try again.';
+    if(ok){ b.disabled=true; b.textContent='Shared ✓'; }
+    sharing=false;
+  });
+  refreshShareState(b,b.dataset.key,$('shareMsg'));
+}
+async function shareClue(clueKey,clueText){
+  if(!mySeat||!party) return false;
+  const {data:existing}=await sb.from('shared_journal').select('id').eq('party_id',party.id).eq('clue_key',clueKey).limit(1);
+  if(existing&&existing.length) return true;
+  const {error}=await sb.from('shared_journal').insert({party_id:party.id,author_user_id:session.user.id,author_character_name:mySeat.character_name,author_class:mySeat.character_class,clue_key:clueKey,clue_text:clueText});
+  return !error;
+}
+function renderOutcome(c,die){
+  const total=die+c.mod,pass=total>=c.dc;
+  const html='<div class="'+(pass?'outcome-good':'outcome-bad')+'"><div class="row"><strong class="'+(pass?'success':'fail')+'">'+(pass?'✓ Success':'! Complication')+'</strong><span class="pill">'+die+' '+signed(c.mod)+' = '+total+' vs DC '+c.dc+'</span></div><p>'+ (pass?c.success:c.failure) +'</p><p><strong>New clue:</strong> '+c.clue+'</p></div>'+shareButtonHtml(clueKeyFor(state.choice),c.clue);
+  $('resolutionBody').innerHTML=html;$('resolution').classList.remove('hidden');wireShareButton();
+}
+// ---------- Day 1 closing (Priority 1) ----------
+// After the personal resolution, the story leads onward: a short
+// character-specific transition to Marta's Lantern Archive, a direct button
+// into the Archive, and the end-of-hour beat that records the chapter as
+// complete. Completion never requires the Archive to be solved.
+function closingCopy(){
+  const content = chapterData && chapterData.content ? chapterData.content : null;
+  if(content && content.closing && content.closing.transition){
+    return {transition: content.closing.transition, beat: content.closing.closing_beat||''};
+  }
+  // Fallback for older manifests: the pack's archive transition text.
+  const at = content && content.archive_transition ? content.archive_transition.text : '';
+  return {transition: at, beat: ''};
+}
+function renderClosing(){
+  const el=$('closing'); if(!el) return;
+  const c = state.choice ? activeConfig()[state.choice] : null;
+  const done = !!(state.choice && c && (c.kind==='no_roll' || state.roll!==null));
+  if(!done){ el.classList.add('hidden'); el.innerHTML=''; return; }
+  if(state.completedAt){
+    el.innerHTML='<div class="card"><strong>✓ The first hour is complete.</strong><p class="hint">Your first hour in Bellwether is recorded. Come back tomorrow for the second hour.</p></div>';
+    el.classList.remove('hidden');
+    return;
+  }
+  const copy=closingCopy();
+  let html='';
+  if(!hasContinuedFromArchive()){
+    // The only next step after resolving the check is the shared encounter.
+    if(copy.transition) html+='<div class="story-copy"><p>'+escapeHtml(copy.transition)+'</p></div>';
+    html+='<button class="primary" id="toArchiveBtn" style="margin-top:14px">Continue to Marta\u2019s shop →</button>';
+    el.innerHTML=html;
+    el.classList.remove('hidden');
+    $('toArchiveBtn').addEventListener('click',()=>{
+      show('party');
+      setTimeout(()=>{const scene=$('partyGathering');if(scene&&!scene.classList.contains('hidden'))scene.scrollIntoView({behavior:'smooth',block:'start'});},50);
+    });
+    return;
+  }
+  html+='<div class="section-title">The first hour ends</div>';
+  html+='<div class="story-copy"><p>Beyond Marta\u2019s workbench, the cabinet waits beneath its blue lantern. Whether the final lock has yielded or still awaits your companions, you have found others drawn here by the missing bell. The questions that brought you to Bellwether are now part of a larger mystery.</p></div>';
+  html+='<p class="hint">Marta\u2019s Archive remains accessible in the Party tab while other adventurers finish their stations.</p>';
+  html+='<button class="primary" id="closeHourBtn" style="margin-top:14px">Close the first hour ✓</button><p class="hint" id="closeHourMsg" style="margin-top:8px">This completes your personal chapter. The group puzzle can remain open.</p>';
+  el.innerHTML=html;
+  el.classList.remove('hidden');
+  $('closeHourBtn').addEventListener('click',completeDay1);
+}
+async function completeDay1(){
+  if(completing) return; completing=true;
+  const btn=$('closeHourBtn'), msg=$('closeHourMsg');
+  if(btn){ btn.disabled=true; btn.textContent='Closing the hour…'; }
+  try{
+    const {data,error}=await sb.rpc('complete_day1');
+    if(error||!data||!data.length){ throw new Error((error&&error.message)||'no result'); }
+    state.completedAt=data[0].completed_at; saveLocal(); renderClosing();
+  }catch(_e){
+    if(btn){ btn.disabled=false; btn.textContent='Close the first hour ✓'; }
+    if(msg) msg.textContent='Could not record the hour. Please try again.';
+  }
+  completing=false;
+}
+// Placeholder (non-Rogue) discovery
+$('placeholderObserve').addEventListener('click',()=>{ $('placeholderResult').classList.remove('hidden'); refreshShareState($('placeholderShare'),'day1_belltower',$('placeholderShareMsg')); });
+$('placeholderShare').addEventListener('click',async ()=>{
+  if(sharing) return; sharing=true;
+  const msg=$('placeholderShareMsg'); msg.textContent='Sharing…';
+  const ok=await shareClue('day1_belltower',PLACEHOLDER_CLUE);
+  msg.textContent = ok ? 'Shared to the party journal.' : 'Could not share. Please try again.';
+  if(ok){ $('placeholderShare').disabled=true; $('placeholderShare').textContent='Shared ✓'; }
+  sharing=false;
+});
+
+// ---------- Journal / profile / party ----------
+function renderJournal(){
+  const target=$('journalResult');
+  const qc=$('pacoQuestCard'), eb=$('journalEyebrow'), sb=$('journalSub');
+  const rogue=isRogue();
+  // Paco's quest card and the Renn secret stay Rogue-only.
+  if(qc) qc.classList.toggle('hidden',!rogue);
+  const name=mySeat?mySeat.character_name:'Your';
+  if(eb) eb.textContent=name+' · Private discoveries';
+  if(sb) sb.textContent='Only you can see these entries until you choose to share them.';
+  // The player's own dilemma, from the manifest.
+  const dilemma = chapterData && chapterData.content && chapterData.content.dilemma ? chapterData.content.dilemma.text : null;
+  let html='';
+  if(dilemma) html+='<div class="entry"><div class="glyph">◆</div><div><strong>A question to carry</strong><p>'+escapeHtml(dilemma)+'</p></div></div>';
+  if(!state.choice){target.innerHTML=html+'<div class="hint">More entries will appear as '+name+' makes discoveries.</div>';return}
+  const c=activeConfig()[state.choice];
+  if(!c){target.innerHTML=html;return}
+  if(c.kind==='no_roll'){
+    target.innerHTML=html+'<div class="entry"><div class="glyph">🛡</div><div><strong>Day 1 · A quiet choice</strong><p>'+escapeHtml(c.success)+'</p><p><strong>Clue:</strong> '+escapeHtml(c.clue)+'</p></div></div>';
+    return;
+  }
+  const pass=state.roll!==null&&state.roll+c.mod>=c.dc;
+  if(state.roll===null){target.innerHTML=html+'<div class="hint">A '+c.name+' check is waiting in your story.</div>';return}
+  target.innerHTML=html+'<div class="entry"><div class="glyph">🔎</div><div><strong>Day 1 · '+c.name+' '+(pass?'success':'complication')+'</strong><p>'+c.clue+'</p><p>Rolled '+state.roll+' '+signed(c.mod)+' = '+(state.roll+c.mod)+' against DC '+c.dc+'.</p></div></div>'
+}
+function renderProfile(){
+  const heading=document.querySelector('#profile .heading');
+  const sub=document.querySelector('#profile .sub');
+  if(!mySeat) return;
+  renderIdentity();
+  const rogue=isRogue();
+  // Paco's stats, skills, and character choices (including the Renn secret)
+  // must not show on another character's dossier.
+  const pacoIds=['profileHpCard','profileStats','profileSkillsTitle','profileSkillsCard','profileChoicesTitle','profileChoicesCard'];
+  pacoIds.forEach(id=>{ const el=$(id); if(el) el.classList.toggle('hidden',!rogue); });
+  const ph=$('profilePlaceholder'); if(ph) ph.classList.toggle('hidden',rogue);
+  if(rogue){
+    if(heading) heading.textContent='Paco, the Shadow';
+    if(sub) sub.textContent='Level 1 Halfling Rogue · Trickster focus · Criminal background';
+    return;
+  }
+  if(heading) heading.textContent=mySeat.character_name+' · '+mySeat.character_class;
+  if(sub) sub.textContent='Level 1 · Your Day 1 story is live on the Story tab. Dossier stats are still being written.';
+}
+async function renderParty(){
+  const slots=$('partySlots'); if(!slots||!party) return;
+  const {data:seats}=await sb.from('players').select('*').eq('party_id',party.id).order('claimed_at',{ascending:true});
+  const {data:clues}=await sb.from('shared_journal').select('*').eq('party_id',party.id).order('created_at',{ascending:true});
+  slots.innerHTML='';
+  const list=(seats||[]).slice(0,4);
+  list.forEach(s=>{
+    const div=document.createElement('div'); div.className='slot';
+    const isMe = session && s.user_id===session.user.id;
+    div.innerHTML='<div class="avatar">'+escapeHtml((s.character_name||'?').charAt(0).toUpperCase())+'</div><div><strong>'+escapeHtml(s.character_name)+'</strong><small>Level 1 '+escapeHtml(s.character_class)+(isMe?' · You':'')+'</small></div>'+(isMe?'<span style="margin-left:auto" class="badge">Ready</span>':'');
+    slots.appendChild(div);
+  });
+  for(let i=list.length;i<4;i++){
+    const div=document.createElement('div'); div.className='slot';
+    div.innerHTML='<div class="avatar">?</div><div><strong>Open player slot</strong><small>A class and story yet to be chosen</small></div>';
+    slots.appendChild(div);
+  }
+  const count=(clues||[]).length;
+  archiveTheorySaved=(clues||[]).some(c=>c.clue_key==='day1_archive_theory_'+mySeat.id);
+  const jl=$('sharedJournalList');
+  if(jl){
+    if(!count){ jl.innerHTML='<div class="hint">Nothing shared yet. When someone shares a discovery, it appears here for the whole party.</div>'; }
+    else{
+      jl.innerHTML='';
+      clues.forEach(c=>{
+        const d=document.createElement('div'); d.className='entry';
+        d.innerHTML='<div class="glyph">🔎</div><div><strong>'+escapeHtml(c.author_character_name)+' · '+escapeHtml(c.author_class)+'</strong><p>'+escapeHtml(c.clue_text)+'</p></div>';
+        jl.appendChild(d);
+      });
+    }
+  }
+  const canEnter=renderArchiveAccess();
+  if(canEnter){
+    const others=list.filter(p=>!mySeat||p.id!==mySeat.id).map(p=>p.character_name+' ('+p.character_class+')');
+    $('partyMeetingNames').textContent=others.length?'You recognize your fellow travelers: '+others.join(', ')+'.':'Other travelers are expected, though none has arrived yet. Your part of the cabinet is ready to examine.';
+    await renderArchive();
+  }
+}
+
+function hasResolvedOpening(){
+  if(!state.choice) return false;
+  const c=activeConfig()[state.choice];
+  return !!c && (c.kind==='no_roll'||state.roll!==null);
+}
+function renderArchiveAccess(){
+  const permitted=hasResolvedOpening();
+  $('archiveGate').classList.toggle('hidden',permitted);
+  $('workshopExperience').classList.toggle('hidden',!permitted);
+  if(!permitted) $('archiveContinue').classList.add('hidden');
+  return permitted;
+}
+
+// ---------- Lantern Archive (v0.4) ----------
+// Four-player cooperative puzzle. Each player works only their own seat's
+// station; the server validates every commit and tracks shared effects.
+// Correct answers live server-side only. Station display glyphs are static.
+const ARCHIVE_STATIONS={A:{glyph:'♨',name:'Flame'},B:{glyph:'♬',name:'Bell'},C:{glyph:'⚿',name:'Key'},D:{glyph:'❄',name:'Snow'}};
+let archiveRoom=null;
+let archiveTheorySaved=false;
+let bellSeq=[];
+let groupSel={};
+let snowSel=null;
+let revealedInspect={};
+let ownSeatKey=null;
+function formatStationValue(v){ if(!v) return 'not set'; return v.split(',').join(' · '); }
+async function renderArchive(){
+  const card=$('archiveCard'); if(!card||!party||!renderArchiveAccess()) return;
+  $('archiveContinue').classList.add('hidden');
+  if(chapterData && chapterData.archive_intro && chapterData.archive_intro.text){
+    $('archiveIntro').textContent=chapterData.archive_intro.text;
+  }
+  if(chapterData && chapterData.archive_solved && chapterData.archive_solved.text){
+    $('archiveSolvedText').textContent=chapterData.archive_solved.text;
+  }
+  const {data,error}=await sb.rpc('get_archive_state');
+  if(error||!data){ const m=$('archiveMsg'); if(m) m.textContent='Could not load the archive room. Please try again.'; return; }
+  archiveRoom=data;
+  renderArchiveStations();
+  renderArchiveOwn();
+  const solved=!!data.solved;
+  updateArchiveProgress();
+  const solvedEl=$('archiveSolved'), roomEl=$('archiveRoom');
+  if(solvedEl) solvedEl.classList.toggle('hidden',!solved);
+  if(roomEl) roomEl.classList.toggle('hidden',solved);
+}
+function updateArchiveProgress(){
+  const ownSeat=chapterData&&chapterData.station?chapterData.station.seat:null;
+  const own=ownSeat&&archiveRoom&&archiveRoom.stations?archiveRoom.stations[ownSeat]:null;
+  const hasTried=!!(own&&(own.is_correct||own.value||(Number(own.attempts)||0)>0));
+  const ready=!!(archiveRoom&&(archiveRoom.solved||hasTried||archiveTheorySaved));
+  $('archiveContinue').classList.toggle('hidden',!ready);
+  if(!ready) return;
+  const title=$('archiveProgressTitle'), body=$('archiveProgressText');
+  if(archiveRoom.solved){
+    title.textContent='The cabinet has opened.';
+    body.textContent='The four mechanisms have answered one another. You can carry this discovery into the next hour.';
+  }else if(own&&own.is_correct){
+    title.textContent='Your mechanism has answered.';
+    body.textContent='Your part of the cabinet is aligned. The others still have work to do before the final lock will release.';
+  }else if(archiveTheorySaved){
+    title.textContent='You left a working theory.';
+    body.textContent='Your chosen setting is written in the companions’ notes. Your mechanism still needs the other stations before it can be tested.';
+  }else{
+    title.textContent='Your attempt has been recorded.';
+    body.textContent='The cabinet has responded to your setting, though the final lock is not open. You can keep experimenting or leave this unfinished work for later.';
+  }
+}
+function archiveStationStatus(st){
+  if(st.is_correct) return 'Aligned ✓';
+  if(st.stale) return 'Needs rechecking';
+  if(st.value) return 'Unsettled';
+  return 'Waiting';
+}
+function renderArchiveStations(){
+  const wrap=$('archiveStations'); if(!wrap||!archiveRoom) return;
+  wrap.innerHTML='';
+  ['A','B','C','D'].forEach(seat=>{
+    const st=archiveRoom.stations[seat];
+    const meta=ARCHIVE_STATIONS[seat];
+    const div=document.createElement('div');
+    div.className='kv';
+    let right=archiveStationStatus(st);
+    if(st.shared_output) right+=' · '+st.shared_output;
+    div.innerHTML='<span>'+meta.glyph+' '+meta.name+' <span class="hint">('+formatStationValue(st.value)+')</span></span><span>'+escapeHtml(right)+'</span>';
+    wrap.appendChild(div);
+  });
+}
+function renderArchiveOwn(){
+  const wrap=$('archiveOwn'); if(!wrap) return;
+  wrap.innerHTML='';
+  const st = chapterData && chapterData.station ? chapterData.station : null;
+  if(!st){ wrap.innerHTML='<p class="hint">Your station details could not be loaded. Reload the page to try again.</p>'; return; }
+  const title=$('archiveOwnTitle');
+  if(title) title.textContent='Your station · '+st.name+' (Seat '+st.seat+')';
+  if(st.description){
+    const desc=document.createElement('p');
+    desc.className='hint';
+    desc.textContent=st.description;
+    wrap.appendChild(desc);
+  }
+  if(st.inscription){
+    const ins=document.createElement('p');
+    ins.innerHTML='<strong>'+escapeHtml(st.inscription)+'</strong>';
+    wrap.appendChild(ins);
+  }
+  if(st.verse){
+    const v=document.createElement('p');
+    v.className='hint';
+    v.textContent=st.verse;
+    wrap.appendChild(v);
+  }
+  const roomStations = archiveRoom && archiveRoom.stations ? archiveRoom.stations : null;
+  if(st.seat==='C' && roomStations){
+    const a=roomStations.A;
+    const sig=document.createElement('p');
+    sig.className='hint';
+    if(a && a.is_correct) sig.textContent='The projection shows: a bar of darkness lies above two narrow vertical gaps, with an opening beneath. Which stencil holds exactly that negative space?';
+    else if(a && a.value) sig.textContent='Light reaches the wheel but the projected edges blur and drift.';
+    else sig.textContent='The projection slot is dark. Player A has not set a usable light.';
+    wrap.appendChild(sig);
+  }
+  if(st.seat==='D' && roomStations){
+    const b=roomStations.B, c=roomStations.C;
+    const sigB=document.createElement('p'); sigB.className='hint';
+    sigB.textContent=(b && b.is_correct)?'Bell echoes answered: III':'No complete echo yet';
+    wrap.appendChild(sigB);
+    const sigC=document.createElement('p'); sigC.className='hint';
+    sigC.textContent=(c && c.is_correct)?"Key's etched bearing: W":'No stable bearing yet';
+    wrap.appendChild(sigC);
+  }
+  if(st.inspect && st.inspect.length){
+    const insp=document.createElement('div');
+    insp.style.marginTop='12px';
+    st.inspect.forEach(item=>{
+      const key=st.seat+':'+item.id;
+      const b=document.createElement('button');
+      b.type='button'; b.className='secondary'; b.style.cssText='display:block;width:100%;margin-bottom:8px;text-align:left';
+      b.textContent=item.button;
+      b.addEventListener('click',()=>{ revealedInspect[key]=!revealedInspect[key]; renderArchiveOwn(); });
+      insp.appendChild(b);
+      if(revealedInspect[key]){
+        const t=document.createElement('p');
+        t.className='hint';
+        t.textContent=item.text;
+        insp.appendChild(t);
+      }
+    });
+    wrap.appendChild(insp);
+  }
+  const myRoom = archiveRoom && archiveRoom.stations ? archiveRoom.stations[st.seat] : null;
+  if(st.seat==='B'){
+    bellSeq=[];
+    const seqRow=document.createElement('div');
+    seqRow.className='row'; seqRow.style.cssText='gap:8px;flex-wrap:wrap';
+    seqRow.id='bellSeqRow';
+    wrap.appendChild(seqRow);
+    const btns=document.createElement('div');
+    btns.className='choices'; btns.style.marginTop='12px';
+    (st.controls||[]).forEach(c=>{
+      const b=document.createElement('button');
+      b.type='button'; b.className='choice';
+      b.innerHTML='<strong>'+escapeHtml(c.glyph||'')+' '+escapeHtml(c.label)+'</strong>';
+      b.addEventListener('click',()=>{
+        if(bellSeq.length>=3){ bellSeq=[c.value]; } else { bellSeq.push(c.value); }
+        renderBellSeq();
+      });
+      btns.appendChild(b);
+    });
+    wrap.appendChild(btns);
+    const commit=document.createElement('button');
+    commit.type='button'; commit.className='primary'; commit.style.marginTop='12px';
+    commit.textContent='Ring the chimes →';
+    commit.addEventListener('click',()=>{
+      if(bellSeq.length!==3){ const m=$('archiveMsg'); if(m) m.textContent='Ring three chimes first.'; return; }
+      commitStation(bellSeq.join(','));
+    });
+    wrap.appendChild(commit);
+    renderBellSeq();
+  } else if(st.control_groups && st.control_groups.length){
+    if(ownSeatKey!==st.seat){
+      ownSeatKey=st.seat; groupSel={};
+      const parts=(myRoom && myRoom.value)?myRoom.value.split(','):[];
+      st.control_groups.forEach((g,gi)=>{
+        const pv=parts[gi];
+        if(pv && (g.options||[]).some(o=>o.value===pv)) groupSel[g.id]=pv;
+      });
+    }
+    st.control_groups.forEach(g=>{
+      const lab=document.createElement('p');
+      lab.className='hint'; lab.style.margin='14px 0 6px';
+      lab.textContent=g.label;
+      wrap.appendChild(lab);
+      const btns=document.createElement('div');
+      btns.className='choices';
+      (g.options||[]).forEach(o=>{
+        const b=document.createElement('button');
+        b.type='button'; b.className='choice';
+        if(groupSel[g.id]===o.value) b.classList.add('selected');
+        b.innerHTML='<strong>'+escapeHtml(o.glyph||'')+' '+escapeHtml(o.label)+'</strong>';
+        b.addEventListener('click',()=>{ groupSel[g.id]=o.value; renderArchiveOwn(); });
+        btns.appendChild(b);
+      });
+      wrap.appendChild(btns);
+    });
+    const commit=document.createElement('button');
+    commit.type='button'; commit.className='primary'; commit.style.marginTop='12px';
+    commit.textContent= st.seat==='A' ? 'Turn the lantern →' : 'Test the key wheel →';
+    commit.disabled=!st.control_groups.every(g=>groupSel[g.id]);
+    commit.addEventListener('click',()=>{
+      const vals=st.control_groups.map(g=>groupSel[g.id]);
+      if(vals.some(v=>!v)){ const m=$('archiveMsg'); if(m) m.textContent='Set both choices before committing.'; return; }
+      commitStation(vals.join(','));
+    });
+    wrap.appendChild(commit);
+  } else if(st.seat==='D'){
+    if(ownSeatKey!==st.seat){
+      ownSeatKey=st.seat; snowSel=null;
+      if(myRoom && myRoom.value && (st.controls||[]).some(c=>c.value===myRoom.value)) snowSel=myRoom.value;
+    }
+    const btns=document.createElement('div');
+    btns.className='choices'; btns.style.marginTop='12px';
+    (st.controls||[]).forEach(c=>{
+      const b=document.createElement('button');
+      b.type='button'; b.className='choice';
+      if(snowSel===c.value) b.classList.add('selected');
+      b.innerHTML='<strong>'+escapeHtml(c.glyph||'')+' '+escapeHtml(c.label)+'</strong>';
+      b.addEventListener('click',()=>{ snowSel=c.value; renderArchiveOwn(); });
+      btns.appendChild(b);
+    });
+    wrap.appendChild(btns);
+    const bOk=roomStations && roomStations.B && roomStations.B.is_correct;
+    const cOk=roomStations && roomStations.C && roomStations.C.is_correct;
+    const commit=document.createElement('button');
+    commit.type='button'; commit.className='primary'; commit.style.marginTop='12px';
+    commit.textContent='Rotate the snowflake →';
+    commit.disabled=!snowSel || !bOk || !cOk;
+    commit.addEventListener('click',()=>{
+      if(!snowSel){ const m=$('archiveMsg'); if(m) m.textContent='Choose a direction on the eight-point wheel.'; return; }
+      commitStation(snowSel);
+    });
+    wrap.appendChild(commit);
+    if(!bOk || !cOk){
+      const dep=document.createElement('p');
+      dep.className='hint';
+      dep.textContent='The snowflake needs the Bell and Key mechanisms to reveal their signals before it can be turned. Examine the markings, choose your best working theory, and leave it for your companions.';
+      wrap.appendChild(dep);
+      const note=document.createElement('button');
+      note.type='button';note.className='secondary';
+      note.textContent=archiveTheorySaved?'Working theory recorded ✓':'Leave my working theory for the others →';
+      note.disabled=!snowSel||archiveTheorySaved;
+      note.addEventListener('click',async()=>{
+        if(!snowSel || archiveTheorySaved) return;
+        note.disabled=true;note.textContent='Leaving your note…';
+        const option=(st.controls||[]).find(o=>o.value===snowSel);
+        const label=option?option.label:snowSel;
+        const ok=await shareClue('day1_archive_theory_'+mySeat.id,'At the snowflake mechanism, I would try '+label+'. I still need the Bell and Key signals to check my reasoning.');
+        if(!ok){note.disabled=false;note.textContent='Try sharing my theory again';$('archiveMsg').textContent='Your theory could not be saved. Please try again.';return;}
+        archiveTheorySaved=true;
+        $('archiveMsg').textContent='Your companions can read your working theory in their notes.';
+        updateArchiveProgress();
+        renderArchiveOwn();
+      });
+      wrap.appendChild(note);
+    }
+  } else {
+    const btns=document.createElement('div');
+    btns.className='choices'; btns.style.marginTop='12px';
+    (st.controls||[]).forEach(c=>{
+      const b=document.createElement('button');
+      b.type='button'; b.className='choice';
+      if(myRoom && myRoom.value===c.value) b.classList.add('selected');
+      b.innerHTML='<strong>'+escapeHtml(c.glyph||'')+' '+escapeHtml(c.label)+'</strong>';
+      b.addEventListener('click',()=>commitStation(c.value));
+      btns.appendChild(b);
+    });
+    wrap.appendChild(btns);
+  }
+  const hintEl=$('archiveHint');
+  if(hintEl){
+    const attempts = myRoom ? (myRoom.attempts||0) : 0;
+    const hints = st.hints||[];
+    let tier=-1;
+    if(myRoom && myRoom.is_correct) tier=-1;
+    else if(attempts>=6) tier=2; else if(attempts>=4) tier=1; else if(attempts>=2) tier=0;
+    hintEl.textContent = tier>=0 && hints[tier] ? 'Hint: '+hints[tier] : '';
+  }
+}
+function renderBellSeq(){
+  const row=$('bellSeqRow'); if(!row) return;
+  row.innerHTML='';
+  for(let i=0;i<3;i++){
+    const s=document.createElement('span');
+    s.className='pill';
+    s.style.cssText='padding:10px 12px;font-size:12px;min-width:64px;text-align:center';
+    s.textContent=bellSeq[i]||('— '+(i+1)+' —');
+    row.appendChild(s);
+  }
+  const clear=document.createElement('button');
+  clear.type='button'; clear.className='secondary'; clear.textContent='Clear';
+  clear.style.cssText='min-width:64px';
+  clear.addEventListener('click',()=>{ bellSeq=[]; renderBellSeq(); });
+  row.appendChild(clear);
+}
+async function commitStation(value){
+  const msg=$('archiveMsg'); if(msg) msg.textContent='Working the mechanism…';
+  try{
+    const {data,error}=await sb.rpc('set_station',{p_value:value});
+    if(error||!data){ if(msg) msg.textContent='Could not reach the cabinet. Please try again.'; return; }
+    if(msg) msg.textContent=data.feedback||'';
+    bellSeq=[];
+    await renderArchive();
+  }catch(_e){
+    if(msg) msg.textContent='Could not reach the cabinet. Please try again.';
+  }
+}
+
+// ---------- Init ----------
+initAuth();
+renderStory();renderJournal();
+})();
+</script>
+</body>
+</html>
