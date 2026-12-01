@@ -281,8 +281,13 @@ $('signOutFromChoose').addEventListener('click',signOut);
 
 // ---------- Party + seat ----------
 async function bootAfterSignIn(){
-  const {data:partyRows,error:partyErr}=await sb.from('parties').select('id,name').limit(1);
-  if(partyErr||!partyRows||!partyRows.length){ $('authMessage').textContent='Signed in, but the party could not be loaded. Please reload.'; show('auth'); return; }
+  // Bind the family client to the already-existing family party.
+  // Multiple parties coexist in this Supabase project; an unqualified
+  // LIMIT 1 can silently load a beta or playtest campaign.
+  const FAMILY_PARTY_ID='910ec533-584c-4182-a80e-85e57e5d818a';
+  const {data:partyRows,error:partyErr}=await sb.from('parties')
+    .select('id,name').eq('id',FAMILY_PARTY_ID).limit(1);
+  if(partyErr||!partyRows||partyRows.length!==1){ $('authMessage').textContent='Signed in, but the family party could not be loaded. Please reload.'; show('auth'); return; }
   party=partyRows[0];
   const {data:seatRows}=await sb.from('players').select('*').eq('party_id',party.id).eq('user_id',session.user.id).limit(1);
   mySeat=(seatRows&&seatRows.length)?seatRows[0]:null;
